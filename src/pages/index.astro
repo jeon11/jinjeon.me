@@ -7,6 +7,6 @@ import p from '../profile.json'
 <Shell title={p.role}>
 {p.heroImage?<section class="hero"><div><small>{p.role}</small><h1>{p.intro} <em>{p.emphasis}</em></h1><p>{p.bio}</p></div><img width="100%" src={p.heroImage} alt=""/></section>:<Explore/>}
 <List/>
-<section id="about"><img src="/uploads/jin.jpg" alt={p.name} loading="lazy"/><div><h2>About me</h2><p>{p.about}</p><div class="annotation">Asking for a recent example often gets me past the polished version of a workflow.</div><small>Education</small><p>{p.education}</p></div></section>
+<section id="about"><img src="/uploads/jin.jpg" alt={p.name} loading="lazy"/><div><h2>About me</h2><p>{p.about}</p><div class="annotation">When a researcher edits an AI-generated summary, I’m curious about what they changed and why.</div><small>Education</small><p>{p.education}</p></div></section>
 <List writing/>
 </Shell>

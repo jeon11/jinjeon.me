@@ -1,0 +1,162 @@
+{
+  "title": "Tracking symptoms",
+  "year": "2020",
+  "order": 4,
+  "draft": false,
+  "company": "Navigating Cancer",
+  "summary": "What should a health tracker ask of someone whose fingertips are too numb to type?",
+  "method": "Generative, Evaluative",
+  "nda": true,
+  "card": "Rethinking a health tracker for cancer care",
+  "cardSummary": "From interviews to concept tests, I studied what patients needed from a daily health tracker.",
+  "emphasis": "on difficult days",
+  "category": "Healthcare UX",
+  "role": "I analyzed survey responses and helped design and test symptom tracking concepts.",
+  "team": "Four researchers and designers",
+  "methods": "Survey, interviews, affinity mapping and concept testing",
+  "timeline": "July–September 2020",
+  "problem": "People receiving cancer treatment managed different symptoms and had different levels of energy for recording them.",
+  "objective": "Understand what would make a tracker useful enough to return to throughout treatment.",
+  "impact": "We presented four feature recommendations to the CEO, product team and designers, including a flexible journal and a personal dashboard.",
+  "questions": [
+    "How do people keep track of symptoms during treatment?",
+    "What would make it easier to keep using a tracker as symptoms change?"
+  ],
+  "chapters": [
+    {
+      "label": "The brief",
+      "title": "What would make tracking worthwhile?",
+      "body": "Navigating Cancer wanted to increase engagement with its health tracker. We started by asking what patients wanted to remember between visits.",
+      "detail": "A tidy sequence of discovery, definition and design looked appealing on paper. In practice, interviews kept sending us back to rethink our assumptions.",
+      "takeaway": "The question shifted from how much we could display to how much effort a patient could reasonably spend.",
+      "note": "My own enthusiasm for detailed dashboards was an assumption I needed to test.",
+      "artifacts": [
+        {
+          "name": "Our process",
+          "image": "/uploads/navigating-cancer/reality.png",
+          "alt": "The project moved back and forth between discovery and design.",
+          "caption": "The project moved back and forth between discovery and design."
+        },
+        {
+          "name": "Starting model",
+          "image": "/uploads/navigating-cancer/doublediamond.png",
+          "alt": "The original four phases of the design process.",
+          "caption": "The original four phases of the design process."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Fieldwork",
+      "title": "Starting broad, then listening closely",
+      "body": "A general survey of 72 people helped us understand health goals and tracking habits. This was a broad sample, separate from the interviews about cancer care.",
+      "detail": "We interviewed patients and survivors remotely about treatment, symptom management and the emotional experience of a long course of care.",
+      "takeaway": "The symptoms people monitored varied with their condition and severity. So did the effort they could put into recording them.",
+      "note": "I began interviews by explaining that I was there to learn from the participant. That made it easier to ask about unfamiliar parts of treatment.",
+      "artifacts": [
+        {
+          "name": "Discovery",
+          "image": "/uploads/navigating-cancer/discover.svg",
+          "alt": "Survey and interview findings organized around health goals and symptom management.",
+          "caption": "Survey and interview findings organized around health goals and symptom management."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Synthesis",
+      "title": "Turning needs into testable ideas",
+      "body": "We grouped the interview material into themes and prioritized user stories. For each proposed feature we wrote down the need it was meant to address.",
+      "detail": "We moved from quick sketches to Figma prototypes and tested the concepts with eight people.",
+      "takeaway": "Comparing feedback by participant and then by feature helped narrow the work to three areas and four recommendations.",
+      "note": "I could trace a proposed control back to a user story and ask whether someone would actually need it that day.",
+      "artifacts": [
+        {
+          "name": "User stories",
+          "image": "/uploads/navigating-cancer/define.svg",
+          "alt": "A selection of the patient needs that guided design.",
+          "caption": "A selection of the patient needs that guided design."
+        },
+        {
+          "name": "Prototypes",
+          "image": "/uploads/navigating-cancer/develop.svg",
+          "alt": "Early sketches alongside higher fidelity concepts.",
+          "caption": "Early sketches alongside higher fidelity concepts."
+        },
+        {
+          "name": "Test notes",
+          "image": "/uploads/navigating-cancer/concept_test.svg",
+          "alt": "Concept test feedback organized by participant.",
+          "caption": "Concept test feedback organized by participant."
+        },
+        {
+          "name": "Priorities",
+          "image": "/uploads/navigating-cancer/concept_test2.svg",
+          "alt": "Feedback grouped by theme and feature.",
+          "caption": "Feedback grouped by theme and feature."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Outcome",
+      "title": "Make recording easier and reviewing useful",
+      "body": "Finger numbness could make typing a barrier. We proposed letting patients record a voice memo, upload a photo or use an emotion scale in their journal.",
+      "detail": "A complementary dashboard let someone look back at their own symptom history and compare days.",
+      "takeaway": "We showed the leadership and product teams how each recommendation addressed a need from the interviews. These examples illustrate the proposed designs.",
+      "note": "A voice memo is a small design choice until typing becomes the hardest part of the task.",
+      "artifacts": [
+        {
+          "name": "Journal",
+          "image": "/uploads/navigating-cancer/feature-2.svg",
+          "alt": "The journal concept offers multiple ways to make an entry.",
+          "caption": "The journal concept offers multiple ways to make an entry."
+        },
+        {
+          "name": "Entry detail",
+          "image": "/uploads/navigating-cancer/feature-2.1.svg",
+          "alt": "A closer look at the journal entry flow.",
+          "caption": "A closer look at the journal entry flow."
+        },
+        {
+          "name": "Dashboard",
+          "image": "/uploads/navigating-cancer/feature-1.svg",
+          "alt": "A personalized view of symptom history.",
+          "caption": "A personalized view of symptom history."
+        },
+        {
+          "name": "History",
+          "image": "/uploads/navigating-cancer/feature-1.1.svg",
+          "alt": "A closer look at the proposed symptom visualization.",
+          "caption": "A closer look at the proposed symptom visualization."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Reflection",
+      "title": "Rethinking my ideal dashboard",
+      "body": "I originally wanted comprehensive charts that people could manipulate in detail. That reflected how I like to explore data.",
+      "detail": "The interviews made me reconsider how a patient might use those controls on a difficult day.",
+      "takeaway": "I’d start a follow-up test with a simple task. Can someone record what matters now and find it again before an appointment?",
+      "note": "I’d watch for the point where interacting with the chart takes more effort than getting the answer is worth.",
+      "artifacts": [],
+      "links": []
+    }
+  ],
+  "stats": [
+    {
+      "value": "72",
+      "label": "general survey responses"
+    },
+    {
+      "value": "8",
+      "label": "concept test participants"
+    },
+    {
+      "value": "4",
+      "label": "feature recommendations"
+    }
+  ],
+  "disclosure": "This case study includes selected examples from the original public write-up. Detailed internal findings are omitted."
+}

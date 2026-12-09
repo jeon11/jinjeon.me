@@ -1,0 +1,16 @@
+---
+const {slug,cover}=Astro.props
+const index=['sap','alaska-airlines','wa-notify','navigating-cancer','data-viz','conference'].indexOf(slug)
+const optimized={src:"/art/covers.webp"}
+---
+<div class="cover" aria-hidden="true">
+{cover?<img src={cover} alt=""/>:index<0?<div class="gradient"></div>:<div class="panel" style={{backgroundImage:'url('+optimized.src+')',backgroundPosition:(index%2?'99.5%':'0.5%')+' '+[0.4,50,99.6][Math.floor(index/2)]+'%'}}/>}
+</div>
+<style>
+.cover{overflow:hidden;aspect-ratio:1.84;border-radius:16px;display:grid;align-content:center}
+.cover>*{width:100%;transition:transform .5s}
+.panel{aspect-ratio:1.52;background-size:202% auto}
+.gradient{aspect-ratio:1.5;background:linear-gradient(130deg,#9fe7dd,#c5ceff)}
+.cover img{aspect-ratio:1.84;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){:global(.card:hover) .cover>*{transform:scale(1.035)}}
+</style>

@@ -1,0 +1,6 @@
+---
+import {projects} from '../../lib.js'
+import Study from '../../Study.astro'
+export function getStaticPaths(){return projects.map(data=>({params:{slug:data.slug},props:{data}}))}
+---
+<Study data={Astro.props.data} slug={Astro.params.slug}/>

@@ -1,0 +1,136 @@
+{
+  "title": "After an exposure alert,",
+  "year": "2021",
+  "order": 3,
+  "draft": false,
+  "company": "WA Notify",
+  "summary": "People could understand the notification and still struggle to find the one thing they wanted next.",
+  "method": "Evaluative",
+  "nda": false,
+  "card": "What happens after an exposure alert?",
+  "cardSummary": "Comparing iOS and Android revealed where people lost their way after leaving the notification.",
+  "emphasis": "what comes next?",
+  "category": "Public service UX",
+  "role": "I helped compare two alert flows and prioritize usability recommendations.",
+  "team": "Four graduate students at the University of Washington",
+  "methods": "Comparative usability tests, interviews and affinity mapping",
+  "timeline": "January–March 2021",
+  "problem": "Washington’s exposure notification service had different iOS and Android experiences and concerns about Android drop-off.",
+  "objective": "Compare how people set up alerts, interpret a notification and locate guidance on both platforms.",
+  "impact": "We prioritized changes across three tasks, including clearer testing information on the shared state website.",
+  "questions": [
+    "What do people understand on first encountering WA Notify?",
+    "Where do the two platforms differ, and can people find the next step on the state website?"
+  ],
+  "chapters": [
+    {
+      "label": "The brief",
+      "title": "Looking beyond setup",
+      "body": "The project began with concerns about differences between the Android and iOS experiences. We mapped both paths from setup through an alert and a positive test report.",
+      "detail": "Each path crossed a boundary between the phone and Washington’s Department of Health website.",
+      "takeaway": "We checked in weekly with stakeholders to agree on what each task should tell us.",
+      "note": "Testing both paths let us separate a platform-specific issue from a problem everyone might encounter on the same website.",
+      "artifacts": [
+        {
+          "name": "Task flows",
+          "image": "/uploads/wa-notify/userflow.png",
+          "alt": "The paths through setup, exposure alerts and verification on both platforms.",
+          "caption": "The paths through setup, exposure alerts and verification on both platforms."
+        },
+        {
+          "name": "Study plan",
+          "image": "/uploads/wa-notify/research-process.png",
+          "alt": "Planning, testing and analysis over a ten-week course.",
+          "caption": "Planning, testing and analysis over a ten-week course."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Fieldwork",
+      "title": "Giving each person both phones’ flows",
+      "body": "Eleven participants aged 18 to 34 tried both prototypes remotely. They enabled notifications, responded to a simulated alert and worked through a positive test scenario.",
+      "detail": "We varied which platform came first to limit the advantage of seeing a task twice. After each task, participants rated their confidence and explained what felt confusing.",
+      "takeaway": "For the alert task, we followed participants from the first screen to the point where they decided what to do next.",
+      "note": "I wanted to hear the next action in the participant’s words before prompting them to look for a specific resource.",
+      "artifacts": [
+        {
+          "name": "Alert task",
+          "image": "/uploads/wa-notify/task.png",
+          "alt": "The simulated exposure scenario used during the study.",
+          "caption": "The simulated exposure scenario used during the study."
+        },
+        {
+          "name": "Participants",
+          "image": "/uploads/wa-notify/demographics.png",
+          "alt": "The study sample and participants’ prior experience.",
+          "caption": "The study sample and participants’ prior experience."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Synthesis",
+      "title": "A clear alert could still lead to a dead end",
+      "body": "Participants described both flows as straightforward. They preferred Android’s concise summary to the longer opening text on iOS.",
+      "detail": "The bigger difficulty appeared after the handoff to the state website. People wanted to find testing nearby, but the general guidance made that information hard to locate.",
+      "takeaway": "We grouped observations by task so a positive reaction to the alert wouldn’t hide the difficulty that followed.",
+      "note": "The confidence ratings were useful conversation starters. With eleven participants, I wouldn’t treat a difference in ratings as a platform ranking.",
+      "artifacts": [
+        {
+          "name": "Alert screens",
+          "image": "/uploads/wa-notify/insight2.png",
+          "alt": "Android led with a summary while iOS opened with more text.",
+          "caption": "Android led with a summary while iOS opened with more text."
+        },
+        {
+          "name": "Shared website",
+          "image": "/uploads/wa-notify/insight3.png",
+          "alt": "Both paths directed people to the state’s guidance page.",
+          "caption": "Both paths directed people to the state’s guidance page."
+        },
+        {
+          "name": "Analysis",
+          "image": "/uploads/wa-notify/data-analysis.png",
+          "alt": "The team grouped evidence by task and usability issue.",
+          "caption": "The team grouped evidence by task and usability issue."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Outcome",
+      "title": "Put the next action within reach",
+      "body": "We recommended bringing nearby testing and scheduling information forward and breaking dense instructions into shorter visual steps.",
+      "detail": "We organized the recommendations by task and priority for the public health and platform stakeholders.",
+      "takeaway": "The University of Washington’s HCDE department featured the project in its newsletter.",
+      "note": "I’d measure success by whether someone could explain and locate their next step without help.",
+      "artifacts": [],
+      "links": []
+    },
+    {
+      "label": "Reflection",
+      "title": "A simulated alert has limits",
+      "body": "More than half the participants had a connection to the university. The sample covered a narrow age range.",
+      "detail": "A prototype also couldn’t recreate the stress of a real exposure alert. We studied a limited set of pages.",
+      "takeaway": "I’d broaden recruitment and test whether people could find relevant information across more entry points.",
+      "note": "A confident answer in a hypothetical task is different from an action taken under pressure.",
+      "artifacts": [],
+      "links": []
+    }
+  ],
+  "stats": [
+    {
+      "value": "11",
+      "label": "participants"
+    },
+    {
+      "value": "2",
+      "label": "platforms per person"
+    },
+    {
+      "value": "3",
+      "label": "tasks per platform"
+    }
+  ]
+}

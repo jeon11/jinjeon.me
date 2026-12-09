@@ -1,0 +1,133 @@
+{
+  "title": "How buyers compare bids",
+  "year": "2021",
+  "order": 1,
+  "draft": false,
+  "company": "SAP",
+  "summary": "How do you study a buying decision when company policy keeps you from seeing the software buyers use?",
+  "method": "Generative",
+  "nda": true,
+  "card": "How procurement teams compare complex data",
+  "cardSummary": "Contextual inquiry and journey mapping informed design principles for comparing data across SAP products.",
+  "emphasis": "before choosing a supplier",
+  "role": "I interviewed nine buyers and co-led the synthesis workshop.",
+  "team": "A product manager, a fellow researcher and UX designers",
+  "timeline": "June–August 2021",
+  "disclosure": "This account focuses on research decisions and generalized outcomes. The journey map is redacted. The cover is illustrative.",
+  "chapters": [
+    {
+      "label": "The brief",
+      "title": "What earlier studies left open",
+      "body": "I reviewed findings from at least five SAP studies and mapped them in FigJam. Most of the evidence came from people evaluating specific designs.",
+      "detail": "We knew where people ran into trouble in those designs. We still needed to understand the work that brought them to a comparison in the first place.",
+      "takeaway": "I planned the interviews at two levels. First, I’d ask buyers to walk me through a sourcing project. Then we’d slow down at the moments when they compared bids.",
+      "note": "A usability test could tell us where someone struggled with a particular design. At this point, I still needed to know which situations belonged in the test.",
+      "artifacts": [
+        {
+          "name": "Evidence audit",
+          "image": "/uploads/sap/preliminary-research.png",
+          "alt": "FigJam board with previous findings grouped under purple headings and blank areas between clusters.",
+          "caption": "I used the gaps on this board to identify questions that earlier studies left open. The source text is intentionally obscured."
+        },
+        {
+          "name": "Research plan",
+          "image": "/uploads/sap/research-process.png",
+          "alt": "Three stages from preliminary research to primary interviews and collaborative analysis.",
+          "caption": "The review shaped the interview plan. The interviews then supplied the material for a two-day synthesis workshop."
+        }
+      ]
+    },
+    {
+      "label": "Fieldwork",
+      "title": "The screen I couldn’t see",
+      "body": "Company policies prevented participants from showing me their live procurement systems. I could ask how they compared bids, but I couldn’t watch them use the software.",
+      "detail": "I ran 60-minute remote sessions with nine procurement professionals who had three to ten years of experience. I asked each person to describe the sourcing process from beginning to end, then retrace the steps between analyzing bids and making a decision.",
+      "takeaway": "Five participants could walk me through spreadsheet examples. Those sessions gave me concrete examples of how they worked with data. I treated descriptions of the procurement software as self-reports.",
+      "note": "A spreadsheet walkthrough gave me something specific to ask about. It still couldn’t show me which controls someone used in the procurement tool or where they hesitated.",
+      "artifacts": [
+        {
+          "name": "Participant profile",
+          "image": "/uploads/sap/primary-demographics.png",
+          "alt": "Nine participants, five spreadsheet walkthroughs, six users of e-procurement tools and three current Ariba users.",
+          "caption": "These groups can overlap. The counts describe this sample and do not estimate how common each tool is across procurement teams."
+        }
+      ]
+    },
+    {
+      "label": "Synthesis",
+      "title": "Keeping the steps in order",
+      "body": "A theme could tell me several buyers had a similar problem. To make a recommendation, I also needed to know when that problem surfaced.",
+      "detail": "I moved my notes from Excel into Mural, assigned a color to each participant and grouped observations by theme. I then laid out each buyer’s sequence of actions so I could compare where needs and pain points emerged.",
+      "takeaway": "My mentor and I co-led two days of synthesis workshops. I facilitated the group that examined comparison step by step. The other group looked at the broader sourcing process. We brought both groups together to compare patterns.",
+      "note": "Color-coding helped me check whether a large cluster represented several people or many notes from one conversation.",
+      "artifacts": [
+        {
+          "name": "01  Sort notes",
+          "image": "/uploads/sap/data-analysis1.png",
+          "alt": "Two versions of the research board with participant-colored notes reorganized into themes.",
+          "caption": "Color preserved the connection to each participant as I rearranged notes into themes."
+        },
+        {
+          "name": "02  Map steps",
+          "image": "/uploads/sap/data-analysis2.png",
+          "alt": "A workflow map above a second board comparing themes across stages.",
+          "caption": "Reading horizontally let me follow a buyer’s sequence. Comparing across participants helped locate recurring problems."
+        },
+        {
+          "name": "03  Compare views",
+          "image": "/uploads/sap/workshop.png",
+          "alt": "Workshop board with separate spaces for sourcing and detailed data comparison.",
+          "caption": "The two groups worked at different levels of detail before sharing their interpretations."
+        }
+      ]
+    },
+    {
+      "label": "Outcome",
+      "title": "Three scenarios for the design team",
+      "body": "I identified three major sourcing use cases. For each, I developed a persona, a user story and a journey map connecting actions, pain points and emotions at each step.",
+      "detail": "One map followed a procurement manager through requirements planning, publishing a request, analyzing bids and awarding the work. That sequence showed where comparison happened and which decisions came before and after it.",
+      "takeaway": "I paired each major pain point with a recommendation and shared the results with the UX framework, sourcing, procurement, product and engineering teams. The work informed design principles for comparison and gave the team scenarios for ideation and concept testing.",
+      "note": "The outcome I can speak to is the guidance we delivered. I don’t have launch metrics that would let me claim a change in task time or adoption.",
+      "artifacts": [
+        {
+          "name": "Journey map",
+          "image": "/uploads/sap/journey-map.png",
+          "alt": "Redacted four-stage buyer journey showing planning, publishing, bid analysis and award.",
+          "caption": "One of three journey maps. The structure is visible, while the case name, persona details and participant evidence remain obscured."
+        }
+      ]
+    },
+    {
+      "label": "Reflection",
+      "title": "The other side of the bid",
+      "body": "The study covered buyers. Time constraints left the supplier’s side unexplored. A buyer could tell me what made a bid difficult to compare, but only a supplier could explain how they prepared it.",
+      "detail": "I’d start a follow-up by asking a supplier to walk me through a response they had prepared. Then I’d compare that account with how a buyer interpreted the same kind of information.",
+      "takeaway": "The most useful habit I took from this project was admitting when I didn’t understand a procurement term. Asking someone to explain it in the context of their last task taught me more than another product tutorial.",
+      "note": "I’d ask both sides where the meaning of a field became ambiguous before recommending a change to how that field is displayed.",
+      "artifacts": []
+    }
+  ],
+  "methods": "Contextual inquiry, journey mapping and a synthesis workshop",
+  "problem": "SAP products displayed comparisons differently. The UX framework team needed a consistent way to show data side by side.",
+  "objective": "Understand how buyers compare supplier bids and where they struggle, so designers could see what a shared pattern needed to support.",
+  "impact": "Three buyer scenarios informed SAP’s comparison design principles and gave the team a starting point for concept testing.",
+  "questions": [
+    "When do buyers need to compare data during sourcing?",
+    "How do buyers move from bids to a decision, and what do they need or struggle with at each step?"
+  ],
+  "category": "Enterprise UX research",
+  "stats": [
+    {
+      "value": "9",
+      "label": "buyers interviewed"
+    },
+    {
+      "value": "5",
+      "label": "spreadsheet walkthroughs"
+    },
+    {
+      "value": "0",
+      "label": "live procurement tool demos"
+    }
+  ]
+}

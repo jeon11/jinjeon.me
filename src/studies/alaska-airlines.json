@@ -1,0 +1,156 @@
+{
+  "title": "What makes a seat upgrade",
+  "year": "2020",
+  "order": 2,
+  "draft": false,
+  "company": "Alaska Airlines",
+  "summary": "A traveler can book exactly the seat they wanted and still feel let down. What happens when the services they expected disappear?",
+  "method": "Generative",
+  "nda": true,
+  "card": "Mapping the passenger journey",
+  "cardSummary": "Interviews and interactive journey maps helped the team identify where the travel experience could improve.",
+  "emphasis": "worth paying for?",
+  "category": "Travel research",
+  "role": "I interviewed travelers and mapped the moments that shaped upgrade decisions.",
+  "team": "Four researchers and designers",
+  "methods": "Competitive review, remote interviews and interactive journey mapping",
+  "timeline": "June–October 2020",
+  "problem": "As airlines suspended services, familiar fare names could promise more than passengers would receive.",
+  "objective": "Find out what travelers valued when choosing a seat and how their expectations held up across a trip.",
+  "impact": "We presented four recommendations to Alaska’s research, product and eCommerce teams, including ways to make suspended perks visible.",
+  "questions": [
+    "What motivates travelers to upgrade with Alaska or another airline?",
+    "How did pandemic changes affect what passengers expected and what they experienced?"
+  ],
+  "chapters": [
+    {
+      "label": "The brief",
+      "title": "What does a fare name tell you?",
+      "body": "We started with a review of earlier research and compared the way airlines described their seats. Similar benefits appeared under very different names.",
+      "detail": "Alaska’s fare levels were relatively easy to follow. Across carriers, it was harder to work out which benefits came with a particular ticket.",
+      "takeaway": "That left a question a fare table couldn’t answer. Which benefits actually mattered once someone took the trip?",
+      "note": "I wanted to follow the promise of an upgrade from the booking screen all the way to the seat.",
+      "artifacts": [
+        {
+          "name": "Fare comparison",
+          "image": "/uploads/alaska-airlines/fareclass.svg",
+          "alt": "Fare names and benefits across the airlines we reviewed.",
+          "caption": "Fare names and benefits across the airlines we reviewed."
+        },
+        {
+          "name": "Project timeline",
+          "image": "/uploads/alaska-airlines/timeline.svg",
+          "alt": "The project moved from a competitive review to interviews and synthesis.",
+          "caption": "The project moved from a competitive review to interviews and synthesis."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Fieldwork",
+      "title": "Letting passengers draw the highs and lows",
+      "body": "We interviewed travelers remotely through Zoom and UserTesting. We began with flying habits, then asked each person to reconstruct their most recent trip.",
+      "detail": "During the interview, passengers moved each event up or down on an interactive map to show how it felt. A dip gave us a natural point to ask what had happened.",
+      "takeaway": "This let us connect a specific booking choice to a later experience at the airport or on the plane.",
+      "note": "Two people can give a flight the same overall rating for entirely different reasons. I wanted to hear the story behind each dip.",
+      "artifacts": [
+        {
+          "name": "Interactive exercise",
+          "image": "/uploads/alaska-airlines/journeymapping.svg",
+          "alt": "Passengers moved individual moments vertically to rate each part of the trip.",
+          "caption": "Passengers moved individual moments vertically to rate each part of the trip."
+        },
+        {
+          "name": "Sample",
+          "image": "/uploads/alaska-airlines/demographics.svg",
+          "alt": "Traveler characteristics considered during recruitment.",
+          "caption": "Traveler characteristics considered during recruitment."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Synthesis",
+      "title": "Following expectations across the trip",
+      "body": "We grouped interview notes by values, pain points and travel habits. Then we placed those themes back into the sequence of the trip.",
+      "detail": "One passenger profile brought a less obvious part of pandemic travel into focus. Losing services mattered alongside concerns about safety.",
+      "takeaway": "We built three personas and mapped where each experience met or fell short of expectations.",
+      "note": "I kept the trip sequence visible because the source of a disappointment could be several steps earlier.",
+      "artifacts": [
+        {
+          "name": "Themes",
+          "image": "/uploads/alaska-airlines/affinitymap.svg",
+          "alt": "Interview notes grouped into recurring themes.",
+          "caption": "Interview notes grouped into recurring themes."
+        },
+        {
+          "name": "Passenger profile",
+          "image": "/uploads/alaska-airlines/persona2.svg",
+          "alt": "One of three composite passenger profiles showing motivations and pain points.",
+          "caption": "One of three composite passenger profiles showing motivations and pain points."
+        },
+        {
+          "name": "Journey",
+          "image": "/uploads/alaska-airlines/journeymap.svg",
+          "alt": "Passenger emotions and comments organized by stage of travel.",
+          "caption": "Passenger emotions and comments organized by stage of travel."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Outcome",
+      "title": "Make the upgrade promise explicit",
+      "body": "A fast booking could still leave people unsure of what they had paid for. Travelers needed to see which perks would actually be available on their flight.",
+      "detail": "We recommended showing suspended services before purchase and spelling out the extra benefits of each upgrade at the point of comparison.",
+      "takeaway": "These were two of the four recommendations we presented. Related work at Alaska had surfaced similar findings.",
+      "note": "Booking time alone would miss the passenger who bought quickly and only discovered the missing perk on board.",
+      "artifacts": [
+        {
+          "name": "Service changes",
+          "image": "/uploads/alaska-airlines/design_rec1.svg",
+          "alt": "A proposed way to flag suspended services during booking.",
+          "caption": "A proposed way to flag suspended services during booking."
+        },
+        {
+          "name": "Upgrade details",
+          "image": "/uploads/alaska-airlines/design_rec2.svg",
+          "alt": "A fare comparison that makes additional benefits visible.",
+          "caption": "A fare comparison that makes additional benefits visible."
+        },
+        {
+          "name": "Overview",
+          "image": "/uploads/alaska-airlines/recommendations.svg",
+          "alt": "The four high-level recommendations presented to Alaska.",
+          "caption": "The four high-level recommendations presented to Alaska."
+        }
+      ],
+      "links": []
+    },
+    {
+      "label": "Reflection",
+      "title": "The limits of a remembered trip",
+      "body": "Most participants were remembering trips from about six months earlier. The sample also lacked racial diversity.",
+      "detail": "I’d follow up closer to departure and again after landing, with more deliberate recruitment across backgrounds.",
+      "takeaway": "That would let me compare what a traveler expected when booking with what they remembered after flying.",
+      "note": "I’d also keep demographic charts brief. Five interviews per airline help surface questions, but they can’t rank carriers.",
+      "artifacts": [],
+      "links": []
+    }
+  ],
+  "stats": [
+    {
+      "value": "30",
+      "label": "traveler interviews"
+    },
+    {
+      "value": "6",
+      "label": "airlines represented"
+    },
+    {
+      "value": "5",
+      "label": "travelers per airline"
+    }
+  ],
+  "disclosure": "This case study includes selected examples from the original public write-up. Detailed internal findings are omitted."
+}

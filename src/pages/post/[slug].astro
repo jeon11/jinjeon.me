@@ -1,0 +1,6 @@
+---
+import { posts } from '../../lib.js'
+import Detail from '../../Detail.astro'
+export function getStaticPaths(){return posts.map((x,i)=>({params:{slug:x.slug},props:{x,next:posts[(i+1)%posts.length]}}))}
+---
+<Detail {...Astro.props} kind="post"/>

@@ -1,0 +1,132 @@
+{
+  "title": "What a chart",
+  "year": "2021",
+  "order": 5,
+  "draft": false,
+  "company": "Data visualization",
+  "summary": "A form completion rate and a word cloud both compress hundreds of choices into a glance. What gets lost along the way?",
+  "method": "Quantitative",
+  "nda": false,
+  "card": "Making sense of survey responses",
+  "cardSummary": "How a banking form and a health survey changed the way I look at visual patterns.",
+  "emphasis": "leaves out",
+  "category": "Quantitative research",
+  "role": "I wrote Python analyses and visualized the results.",
+  "team": "Survey data from US and Korean participants and a separate health survey",
+  "methods": "Distribution plots, two-way ANOVA and text analysis",
+  "timeline": "2020–2021",
+  "problem": "An average can hide differences between tasks. A word cloud can hide the meaning of a phrase.",
+  "objective": "Examine how the way we group responses changes what we see in survey data.",
+  "impact": "Two published walkthroughs show how to check a visual pattern against the underlying responses.",
+  "questions": [
+    "Did people share different amounts of personal information when banking and shopping?",
+    "How does counting phrases instead of individual words change a picture of health habits?"
+  ],
+  "chapters": [
+    {
+      "label": "The brief",
+      "title": "Starting with a comparison",
+      "body": "In the first study, people completed an account creation task for a bank or an online store. I wanted to know how much information they chose to give.",
+      "detail": "In a separate health survey, people described how they looked after their health. Here the challenge was deciding what to count as a single response.",
+      "takeaway": "Both examples make the analyst’s choices visible, from the denominator of a percentage to the boundary between words.",
+      "note": "Before making a chart I try to finish this sentence. Each mark represents one…",
+      "artifacts": [],
+      "links": []
+    },
+    {
+      "label": "Analysis",
+      "title": "Separating the task from the country",
+      "body": "I measured the proportion of available information each participant supplied. I plotted the distributions before comparing the banking and shopping groups.",
+      "detail": "A two-way analysis of variance let me examine scenario, country and their interaction together.",
+      "takeaway": "In this dataset, people provided more information for banking. The model didn’t detect a country effect or an interaction between country and scenario.",
+      "note": "A non-significant result doesn’t establish that the populations are identical.",
+      "artifacts": [
+        {
+          "name": "Distribution",
+          "image": "/uploads/quant-ux/output_10_1.png",
+          "alt": "Distribution of the proportion of information supplied in the banking scenario.",
+          "caption": "Distribution of the proportion of information supplied in the banking scenario."
+        },
+        {
+          "name": "Comparison",
+          "image": "/uploads/quant-ux/output_14_1.png",
+          "alt": "Box plots compare the share of information supplied for banking and shopping.",
+          "caption": "Box plots compare the share of information supplied for banking and shopping."
+        }
+      ],
+      "links": [
+        {
+          "name": "Read the statistical walkthrough",
+          "url": "/post/quant-ux/"
+        }
+      ]
+    },
+    {
+      "label": "Synthesis",
+      "title": "Keeping a phrase together",
+      "body": "In the health survey, an answer such as “take medication and/or health supplements” describes one choice. Splitting it into individual words changes the unit of analysis.",
+      "detail": "I compared frequency counts with word clouds and experimented with preserving multiword answers.",
+      "takeaway": "Exercise was the most frequent activity in both groups shown in the notebook. The counts made that comparison easier to verify.",
+      "note": "A large word is visually persuasive. I want a reader to be able to check the number behind it.",
+      "artifacts": [
+        {
+          "name": "Words",
+          "image": "/uploads/textual-data-analysis/TextualDataAnalysis_42_1.png",
+          "alt": "A word cloud built from survey responses.",
+          "caption": "A word cloud built from survey responses."
+        },
+        {
+          "name": "Phrases",
+          "image": "/uploads/textual-data-analysis/TextualDataAnalysis_46_1.png",
+          "alt": "A second view keeps multiword activities together.",
+          "caption": "A second view keeps multiword activities together."
+        }
+      ],
+      "links": [
+        {
+          "name": "Read the text analysis",
+          "url": "/post/textual-data-analysis/"
+        }
+      ]
+    },
+    {
+      "label": "Outcome",
+      "title": "Making the analysis inspectable",
+      "body": "I published the code, intermediate plots and statistical output alongside the interpretation for each example.",
+      "detail": "A reader can follow the comparison from a raw field to a distribution and then to the model output.",
+      "takeaway": "The same approach works for text. Looking at the original answer options makes it clearer why two visualizations of the same data can differ.",
+      "note": "When a pattern seems obvious, I try one other grouping before explaining it.",
+      "artifacts": [],
+      "links": []
+    },
+    {
+      "label": "Reflection",
+      "title": "A visual experiment with noise",
+      "body": "In a separate p5.js sketch, I used Perlin noise to reconstruct an image from colored shapes. Each shape samples the image underneath.",
+      "detail": "Drag to draw circles, or reload the sketch to try another composition.",
+      "takeaway": "It’s a playful version of the same question. How much does the way we draw the data shape what someone sees?",
+      "note": "The image stays fixed while the marks change. That makes the encoding easy to notice.",
+      "artifacts": [],
+      "links": [
+        {
+          "name": "Open the interactive sketch",
+          "url": "https://editor.p5js.org/jeon11/embed/w2Ugnl4dR"
+        }
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "value": "2",
+      "label": "account scenarios"
+    },
+    {
+      "value": "2",
+      "label": "countries represented"
+    },
+    {
+      "value": "2",
+      "label": "analysis walkthroughs"
+    }
+  ]
+}

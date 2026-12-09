@@ -1,0 +1,31 @@
+---
+import Shell from './Shell.astro'
+const {x,next,kind}=Astro.props
+const {Content}=x
+const isWork=kind==='project'
+const headings=x.headings.filter(h=>h.depth===2 && h.text.trim())
+---
+<Shell title={x.title} description={x.summary}>
+<div class="lead"><a href={isWork?'/#projects':'/#posts'}>{isWork?'Projects':'Field notes'}</a>
+<small>{x.company||'Field notes'} · {x.year}{x.nda?' · NDA':''}</small><h1>{x.title}</h1>{x.summary&&<p>{x.summary}</p>}</div>
+<div class="annotation">{({
+'sap':'What gets lost when we watch someone compare just two rows instead of an entire spreadsheet?',
+'alaska-airlines':'Where does the journey actually start? For a passenger, it might be long before booking a ticket.',
+'wa-notify':'Completing setup is one measure. How would someone know that alerts were actually on?',
+'navigating-cancer':'How much energy would someone have for tracking symptoms on a particularly hard day?',
+'data-viz':'Before looking at the mean, I want to see the shape of the distribution.',
+'conference':'Which details do people remember together, and what might explain that connection?'
+})[x.slug] || 'What assumption would you test first if you repeated this analysis today?'}</div>
+<div class="reading"><aside>{headings.length>1&&<><small>On this page</small>{headings.map(h=><a href={'#'+h.slug}>{h.text}</a>)}</>}</aside><article><Content/></article></div>
+{next!==x&&<a class="essay next" href={'/'+kind+'/'+next.slug+'/'}><small>Next</small><span>{next.title}</span><span><i class="out" aria-hidden="true"></i></span></a>}
+</Shell>
+<script>
+document.querySelectorAll<HTMLImageElement>('article img').forEach(img=>{
+ if(img.closest('a')) return
+ const a=document.createElement('a')
+ a.href=img.src
+ a.title='View full-size image'
+ img.replaceWith(a)
+ a.append(img)
+})
+</script>

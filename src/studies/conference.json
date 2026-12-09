@@ -1,0 +1,115 @@
+{
+  "title": "What comes to mind",
+  "year": "2020",
+  "order": 6,
+  "draft": false,
+  "company": "Conference presentations",
+  "summary": "When one memory brings back another, is it because the two ideas belong together or because we encountered them close in time?",
+  "method": "Quantitative",
+  "nda": false,
+  "card": "How memory connects words and stories",
+  "cardSummary": "Research posters on memory and meaning presented at the Cognitive Neuroscience Society and Psychonomic Society.",
+  "emphasis": "next?",
+  "category": "Memory research",
+  "role": "I co-authored two conference posters on memory search.",
+  "team": "R. A. Cutler, S. M. Polyn and, on the narrative study, S. Brown-Schmidt",
+  "methods": "Narrative recall, categorized lists and semantic modeling",
+  "timeline": "2019–2020",
+  "problem": "Ideas that appear close together in a story often share a meaning. That makes it hard to separate two possible cues for remembering.",
+  "objective": "Study how meaning and timing shape what people recall in stories and lists.",
+  "impact": "We presented complementary findings at the Psychonomic Society and Cognitive Neuroscience Society meetings.",
+  "questions": [
+    "Are ideas that fit a story’s meaning more likely to be remembered?",
+    "How does distraction between items change which words people recall together?"
+  ],
+  "chapters": [
+    {
+      "label": "The brief",
+      "title": "Two ways for memories to be neighbors",
+      "body": "Imagine remembering a story about opening a front door. The next detail you recall might follow it in the story, or it might be another detail about the house.",
+      "detail": "Those are different relationships. One comes from the order of events and one from what the ideas mean.",
+      "takeaway": "Our two studies approached this distinction through narratives and categorized word lists.",
+      "note": "I’m interested in the sequence of answers because a total recall score loses the link between one response and the next.",
+      "artifacts": [],
+      "links": []
+    },
+    {
+      "label": "Study design",
+      "title": "Following a story through recall",
+      "body": "For the 2019 poster, we examined the order in which people recalled ideas from narratives.",
+      "detail": "We used vector representations of meaning to compare ideas and examined their positions in the original story.",
+      "takeaway": "This gave us a way to study whether an idea’s fit with the narrative mattered for later recall.",
+      "note": "A story gives meaning and sequence room to overlap. That overlap is part of what makes it interesting.",
+      "artifacts": [
+        {
+          "name": "2019 poster",
+          "image": "/uploads/conference/narrative.jpg",
+          "alt": "Narrative recall study comparing semantic and temporal structure.",
+          "caption": "Narrative recall study comparing semantic and temporal structure."
+        }
+      ],
+      "links": [
+        {
+          "name": "Open the 2019 poster (PDF)",
+          "url": "/pdf/Psychonomics19.pdf"
+        }
+      ]
+    },
+    {
+      "label": "Analysis",
+      "title": "Putting a distraction between words",
+      "body": "In the second study, people studied categorized word lists and then recalled items freely.",
+      "detail": "The study varied the demands of a distraction task between words while keeping presentation timing consistent.",
+      "takeaway": "We examined whether people recalled related words together and whether they preserved sequences from the original list.",
+      "note": "Holding timing steady helped separate the demands of the intervening task from the passage of time.",
+      "artifacts": [
+        {
+          "name": "2020 poster",
+          "image": "/uploads/conference/lists.jpg",
+          "alt": "Categorized recall under different levels of distraction.",
+          "caption": "Categorized recall under different levels of distraction."
+        }
+      ],
+      "links": [
+        {
+          "name": "Open the 2020 poster (PDF)",
+          "url": "/pdf/cns20.pdf"
+        }
+      ]
+    },
+    {
+      "label": "Outcome",
+      "title": "Different windows into memory search",
+      "body": "The narrative study found a recall advantage for ideas that fit the story’s meaning. We presented that work at the 2019 Psychonomic Society meeting in Montreal.",
+      "detail": "The categorized-list study showed that heavier distraction disrupted aspects of semantic clustering. We presented those results virtually at the Cognitive Neuroscience Society meeting in 2020.",
+      "takeaway": "Together, the posters show why it matters to examine which items people retrieve together as well as how many they remember.",
+      "note": "The studies use different tasks. I’d read them as complementary evidence and avoid treating one as a replication of the other.",
+      "artifacts": [],
+      "links": []
+    },
+    {
+      "label": "Reflection",
+      "title": "Listening for the link between answers",
+      "body": "What stays with me is the difference between a list of responses and the path someone took through them.",
+      "detail": "In a research interview, I’m curious about what made one detail bring another to mind.",
+      "takeaway": "That’s one reason I like asking people to retrace a recent experience in their own order.",
+      "note": "A useful follow-up is sometimes as simple as asking what reminded them of that moment.",
+      "artifacts": [],
+      "links": []
+    }
+  ],
+  "stats": [
+    {
+      "value": "2",
+      "label": "recall tasks"
+    },
+    {
+      "value": "2",
+      "label": "conference posters"
+    },
+    {
+      "value": "2",
+      "label": "research meetings"
+    }
+  ]
+}

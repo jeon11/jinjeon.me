@@ -1,0 +1,123 @@
+---
+import Shell from './Shell.astro'
+import Art from './Art.astro'
+const {data:d,slug}=Astro.props
+const num=(i)=>String(i+1).padStart(2,'0')
+---
+<Shell title={d.title+' '+d.emphasis+' · '+d.company} description={d.summary}>
+<div class="study">
+<div class="summary">
+<div class="title">
+<div class="eyebrow">{d.company} <span>/</span> {d.category} {d.nda&&<span>/ NDA</span>}</div>
+<h1>{d.title} <em>{d.emphasis}</em></h1>
+<p>{d.summary}</p>
+</div>
+<Art slug={slug} cover={d.cover}/>
+</div>
+<div class="facts">{[['My role',d.role],[slug==='data-viz'?'Data sources':'Team',d.team],['Methods',d.methods],['Timeline',d.timeline]].map(([a,b])=><div><small>{a}</small><strong>{b}</strong></div>)}</div>
+<section class="overview brief">
+<div class="glance"><h2>Study at a glance</h2><a href="#part4">Jump to the outcome ↓</a></div>
+<div class="sequence">{[['Problem',d.problem],['Objective',d.objective],['Impact',d.impact]].map(([label,copy],i)=><div><small>{label}</small><p>{copy}</p></div>)}</div>
+</section>
+<div class="layout">
+<div class="rail" role="navigation" aria-label="Study chapters">
+<small>In this study</small>
+<div class="anchors">{d.chapters.map((c,i)=><a href={'#part'+(i+1)}><span>{num(i)}</span>{c.label}</a>)}</div>
+<div class="railnote">Turn on <button id="notesSwitch">Researcher mode</button> to see why I made these choices.</div>
+</div>
+<div class="bodycopy">
+{d.chapters.map((c,i)=><div class="chapter" id={'part'+(i+1)}>
+<div class="eyebrow">{num(i)} <span>/</span> {c.label}</div>
+<h2>{c.title}</h2>
+<p>{c.body}</p><p>{c.detail}</p>
+{i===1&&d.stats?.length>0&&<div class="sample">{d.stats.map(({value:n,label:name})=><div><strong>{n}</strong><span>{name}</span></div>)}</div>}
+<p>{c.takeaway}</p>
+<div class="annotation">{c.note}</div>
+{c.artifacts?.length>0&&<div class="gallery">
+<div class="boxbar">{c.artifacts.map((a,j)=><button class="switch" aria-pressed={j===0} disabled={c.artifacts?.length===1}>{a.name}</button>)}</div>
+{c.artifacts.map((a,j)=><figure hidden={j!==0}>
+<button class="zoom" aria-label={'Enlarge '+a.name}><img loading="lazy" src={a.image} alt={a.alt}/><span>Enlarge <i class="out"></i></span></button>
+<figcaption>{a.caption}</figcaption>
+</figure>)}
+</div>}
+{c.links?.map(link=><p><a class="back" href={link.url}>{link.name} ↗</a></p>)}
+{i===0&&<section class="questions"><h3>Key research questions</h3>{d.questions.map((q,j)=><div><span>{num(j)}</span><p>{q}</p></div>)}</section>}
+</div>)}
+{d.disclosure&&<div class="disclosure"><b>Confidentiality</b> · {d.disclosure}</div>}
+<a class="back" href="/#projects">← All projects</a> &nbsp; 
+<a class="back" href="#top">Back to the overview ↑</a>
+</div></div>
+</div>
+<dialog class="viewer" aria-label="Research artifact"><div class="tools"><button class="scale">Actual size</button><button class="close">Close ×</button></div><div class="scroll"><img alt=""/></div><p></p></dialog>
+</Shell>
+<script is:inline>
+(()=>{
+ const dialog=document.querySelector('.viewer'),big=dialog.querySelector('img'),scale=dialog.querySelector('.scale')
+ document.querySelectorAll('.gallery').forEach(g=>{
+ const bs=g.querySelectorAll('.switch'),fs=g.querySelectorAll('figure')
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));fs.forEach((f,j)=>f.hidden=i!==j)})
+ fs.forEach(f=>f.querySelector('.zoom').onclick=()=>{
+ const img=f.querySelector('img');big.src=img.src;big.alt=img.alt;big.classList.remove('actual');scale.textContent='Actual size';dialog.querySelector('p').textContent=f.querySelector('figcaption').textContent;dialog.showModal();dialog.querySelector('.scroll').scrollTo(0,0)
+ })
+ })
+ scale.onclick=()=>scale.textContent=big.classList.toggle('actual')?'Fit image':'Actual size'
+ dialog.querySelector('.close').onclick=()=>dialog.close()
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ const mode=document.getElementById('mode'),toggle=document.getElementById('notesSwitch')
+ toggle.onclick=()=>mode.click()
+ const label=()=>{toggle.parentNode.firstChild.textContent=mode.getAttribute('aria-pressed')==='true'?'Hide notes with ':'Turn on ';toggle.parentNode.lastChild.textContent=mode.getAttribute('aria-pressed')==='true'?'.':' to see why I made these choices.'}
+ new MutationObserver(label).observe(mode,{attributes:true,attributeFilter:['aria-pressed']});label()
+ const links=[...document.querySelectorAll('.anchors a')],parts=[...document.querySelectorAll('.chapter')]
+ function mark(){let k=0;parts.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>{if(i===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+ addEventListener('scroll',mark,{passive:true});mark()
+})()
+</script>
+<style>
+.study{max-width:1210px;margin:auto;color:#182325}
+.summary{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;padding:62px 0 44px}
+.eyebrow,.study small{font-size:12px;letter-spacing:.115em;text-transform:uppercase;color:var(--blue);font-weight:720}
+.eyebrow span{margin:0 7px;color:#c86b46}
+.study h1{font-size:clamp(44px,4.85vw,73px);letter-spacing:-.064em;line-height:1.02;margin:21px 0 19px;text-wrap:balance}
+.study h1 em{font:italic 440 1.02em/1.02 var(--serif);color:var(--blue);letter-spacing:-.05em;display:block}
+.study .title p{font-size:clamp(17px,1.4vw,20px);color:#455254;max-width:55ch;line-height:1.47}
+.facts{border-block:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1.1fr 1.2fr .72fr;gap:16px;padding:20px 0 24px}
+.facts strong{display:block;font-weight:500;font-size:16px;line-height:1.44;margin-top:6px}
+.facts small{color:#556467;font-size:11px}
+.overview{background:linear-gradient(110deg,#e7f4ef,#f1f7f5);padding:38px 4%;border-radius:18px;margin:30px 0 70px}
+.overview h2{font:470 clamp(29px,2.65vw,39px)/1.13 var(--serif);margin:0;letter-spacing:-.038em}
+.brief p{font-size:17px;line-height:1.56}.brief a,.back{color:var(--blue);font-size:15px;font-weight:680;display:inline-block;margin-top:15px;border-bottom:1px solid #94bcb1}
+.layout{display:grid;grid-template-columns:22% minmax(0,780px);gap:7%;align-items:start;justify-content:center}
+.rail{position:sticky;top:40px;align-self:start}.anchors{margin-top:18px}.anchors a{display:flex;gap:14px;padding:9px 10px 9px 14px;font-size:16px;color:#536063;border-left:2px solid #e8eaea;align-items:center}
+.anchors span{font-size:12px;font-variant-numeric:tabular-nums}.anchors a:hover,.anchors a[aria-current]{border-color:#cc603c;color:var(--blue);font-weight:690}
+.railnote{font-size:14px;max-width:24ch;color:#62706f;margin-top:32px}.railnote button{color:var(--blue);text-decoration:underline;padding:0;font-weight:600}
+.chapter{padding:55px 0;border-top:1px solid var(--line);scroll-margin-top:28px}.chapter:first-child{padding-top:0;border:0}
+.chapter h2{font-size:clamp(32px,3.1vw,46px);letter-spacing:-.05em;line-height:1.09;margin:14px 0 22px;text-wrap:balance}
+.chapter p{margin:0 0 18px;font-size:19px;line-height:1.63;max-width:67ch;color:#334145}
+.study .annotation{max-width:100%;font-size:24px;background:#fff7ef;border-radius:4px 12px 12px 4px;border-left:2px solid #c16944;padding:18px 22px;margin:26px 0}
+.study .annotation:before{display:none}
+.sample{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;gap:15px}
+.sample div{border-top:2px solid #78a99f;padding-top:14px;font-size:15px}.sample strong{display:block;color:var(--blue);font:500 51px/1.1 var(--serif)}
+.gallery{margin:30px 0 0}.boxbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.switch{background:#f0f4f3;font-size:14px}.study .switch[aria-pressed=true]:enabled{background:var(--blue);color:white}.switch:disabled{background:none;color:#49605f;padding:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:auto}
+figure{margin:0}.zoom{width:100%;display:block;position:relative;padding:14px;background:#f6f7f6;border:1px solid #e2e7e4;border-radius:14px;cursor:zoom-in}
+.zoom img{display:block;width:100%;max-height:435px;object-fit:contain}.zoom span{position:absolute;bottom:12px;right:12px;background:#fff;border:1px solid #ddd;padding:6px 12px;font-size:12px;border-radius:20px;box-shadow:0 2px 8px #18282512}
+figcaption,.disclosure,.viewer p{font-size:15px;color:#536364;line-height:1.55;margin-top:12px}
+.disclosure{border-top:1px solid var(--line);padding-top:25px}.back{margin:25px 0 60px}
+.viewer{width:min(94vw,1300px);max-height:95dvh;border:none;border-radius:16px;padding:18px;color:#162926}.viewer::backdrop{background:#112522b8}.tools{display:flex;justify-content:space-between;margin-bottom:12px}.tools button{background:#eff4f3}.scroll{overflow:auto;max-height:64dvh}.viewer img{display:block;max-width:100%;max-height:63dvh;margin:auto}.viewer img.actual{max-width:none;max-height:none}
+@media(max-width:940px){.facts{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 42%;gap:24px}.layout{display:block}.rail{position:static;margin-bottom:28px}.anchors{display:flex;gap:5px;flex-wrap:wrap}.anchors a{padding:6px 9px;border:1px solid var(--line);border-radius:20px;font-size:14px}.anchors span,.railnote{display:none}.chapter{padding:36px 0}.overview{margin-bottom:38px}.bodycopy{max-width:780px;margin:auto}}
+@media(max-width:720px){.summary,.overview{grid-template-columns:100%;gap:22px}.summary{padding:32px 0 22px}.study h1{font-size:clamp(36px,9.5vw,52px);margin:14px 0}.study .eyebrow{font-size:10px}.eyebrow span{margin:0 2px}.facts{font-size:15px;gap:10px}.overview{padding:24px;margin:24px 0 34px}.chapter p{font-size:17px}.sample{gap:9px}.sample div{font-size:13px}.sample strong{font-size:38px}.switch{padding:8px 10px;font-size:12px}.zoom{padding:5px}.zoom span{right:3px;bottom:3px;font-size:11px;padding:4px 7px}.study .annotation{font-size:21px}.viewer{padding:12px}}
+
+.glance{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.glance a{margin:0}
+.sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:24px}
+.sequence>div{position:relative;border-top:1px solid #b4d5cb;padding-top:15px}
+.sequence>div:not(:last-child)::after{content:"→";position:absolute;right:-11%;top:12px;color:var(--blue);font-size:21px}
+.sequence p{margin:7px 0 0;line-height:1.45}
+.questions{background:#eff7f4;padding:26px 5%;border-radius:16px;margin-top:40px}
+.questions h3{font:650 13px/1.4 var(--sans,sans-serif);color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
+.questions>div{display:flex;gap:18px;padding:16px 0;align-items:baseline}
+.questions>div+div{border-top:1px solid #bfd6cf}
+.questions span{color:#a44b2a;font:14px monospace}
+.questions div p{margin:0;font:460 clamp(22px,2vw,29px)/1.24 var(--serif);letter-spacing:-.02em}
+@media(max-width:950px){.study .facts{grid-template-columns:1fr 1fr;gap:20px}.sequence{grid-template-columns:1fr;gap:16px}.sequence>div:not(:last-child)::after{content:"↓";right:0}}
+@media(max-width:540px){.study .facts{grid-template-columns:1fr;gap:14px}.facts>div{display:grid;grid-template-columns:80px 1fr;align-items:baseline}.facts strong{margin:0;font-size:15px}.questions>div{gap:10px}.sequence p{font-size:16px}}
+</style>

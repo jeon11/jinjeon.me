@@ -1,0 +1,159 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+- name: profile
+  label: Homepage
+  type: file
+  path: src/profile.json
+  fields:
+  - name: name
+    type: string
+    required: true
+  - name: role
+    type: string
+    required: true
+  - name: intro
+    type: text
+    required: true
+  - name: emphasis
+    label: Italic end of headline
+    type: string
+  - name: heroImage
+    label: Optional image replacing interactive hero
+    type: image
+  - name: bio
+    type: text
+  - name: email
+    type: string
+  - name: about
+    type: text
+  - name: education
+    type: text
+  - name: linkedin
+    type: string
+  - name: github
+    type: string
+  - name: resume
+    type: string
+- name: projects
+  label: Case studies
+  type: collection
+  path: src/studies
+  filename: '{primary}.json'
+  fields:
+  - name: card
+    type: string
+    required: true
+  - name: cardSummary
+    type: text
+  - name: category
+    type: string
+  - name: order
+    label: Sort order
+    type: number
+  - name: draft
+    label: Hide from site
+    type: boolean
+    default: true
+  - name: year
+    type: string
+  - name: method
+    type: string
+  - name: nda
+    type: boolean
+  - name: cover
+    type: image
+  - name: stats
+    type: object
+    list: true
+    fields:
+    - name: value
+      type: string
+    - name: label
+      type: string
+  - name: company
+    type: string
+  - name: title
+    type: string
+  - name: emphasis
+    type: string
+  - name: summary
+    type: text
+  - name: role
+    type: string
+  - name: team
+    type: string
+  - name: timeline
+    type: string
+  - name: methods
+    type: text
+  - name: problem
+    type: text
+  - name: objective
+    type: text
+  - name: impact
+    type: text
+  - name: questions
+    type: text
+    list: true
+  - name: disclosure
+    type: text
+  - name: chapters
+    type: object
+    list: true
+    fields:
+    - name: label
+      type: string
+    - name: title
+      type: string
+    - name: body
+      type: text
+    - name: detail
+      type: text
+    - name: takeaway
+      type: text
+    - name: note
+      type: text
+    - name: artifacts
+      type: object
+      list: true
+      fields:
+      - name: name
+        type: string
+      - name: image
+        type: image
+      - name: alt
+        type: string
+      - name: caption
+        type: text
+    - name: links
+      type: object
+      list: true
+      fields:
+      - name: name
+        type: string
+      - name: url
+        type: string
+  format: json
+- name: posts
+  label: Field notes
+  type: collection
+  path: src/posts
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    type: string
+    required: true
+  - name: order
+    label: Sort order
+    type: number
+  - name: draft
+    label: Hide from site
+    type: boolean
+    default: true
+  - name: year
+    type: string
+  - name: body
+    label: Body
+    type: rich-text

@@ -18,7 +18,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 <div class="landscape"><canvas class="ink" aria-hidden="true"></canvas>
 <div class="intro"><small>{p.role}</small><h1>{p.intro} <em>{p.emphasis}</em></h1><p>{p.bio}</p></div>
 {objects.map(([name,title,copy,x,y,w,a],i)=><button class={'item obj'+i} aria-label={name+' — '+title} aria-describedby={'reading'+i} style={'--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--angle:'+a+'deg;--pos:'+(i%4*100/3)+'% '+(i>3?100:0)+'%;--delay:'+(-i*.73)+'s'}><span class="piece"></span></button>)}
-<div class="caption" aria-live="polite"><div class="prompt">Take a closer look <span>↗</span></div>
+<div class="caption" aria-live="polite">
 {objects.map(([name,title,copy],i)=><div class="discovery" hidden id={'reading'+i}><span class="label">Field note &nbsp; 0{i+1} / 08</span><b>{title}</b> {copy}</div>)}</div>
 <div class="lens" hidden aria-hidden="true"><div class="inside">
 {objects.map(([name],i)=><div hidden class={'reveal r'+i} style={'--pos:'+(i%4*100/3)+'% '+(i>3?100:0)+'%'}>
@@ -51,7 +51,6 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 .item .piece{animation:float 7s ease-in-out var(--delay) infinite}
 @keyframes float{0%,100%{transform:translateY(-3%)}50%{transform:translateY(3%)}}
 .caption{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:29%;text-align:center;min-height:18%;display:grid;align-items:center;line-height:1.33;font-size:14px;color:#344845}
-.prompt{font:27px Caveat,cursive;color:#a1482e}.prompt span{font-size:0}.prompt span:after{content:'';display:inline-block;width:31px;height:19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 21'%3E%3Cpath d='M1 19Q20 22 30 3M20 6L31 2L32 13' stroke='%23a1482e' fill='none' stroke-width='1.5'/%3E%3C/svg%3E")}
 .discovery b{display:block;color:var(--blue);font-size:16px;margin-bottom:3px}
 .lens{pointer-events:none;position:absolute;transform:translate(-50%,-50%);width:clamp(150px,14.8vw,215px);aspect-ratio:1;z-index:5;border-radius:50%;box-shadow:0 8px 23px #12333436}
 .lens:before{content:'';position:absolute;top:84%;left:84%;width:36%;height:8%;border-radius:10px;transform-origin:left;transform:rotate(45deg);background:linear-gradient(#113332,#47736a,#102e2e)}
@@ -89,7 +88,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 .lens.leftHandle:before{left:16%;transform:rotate(135deg)}.lens.bottomObject:before{top:10%;left:80%;transform:rotate(-45deg)}.lens.bottomObject.leftHandle:before{top:10%;left:20%;transform:rotate(-135deg)}@media(min-width:761px){.lens.bottomObject:before{top:84%;left:16%;transform:rotate(135deg)}.lens.bottomObject.leftHandle:before{top:84%;left:84%;transform:rotate(45deg)}.landscape{overflow:clip;overflow-clip-margin:8px}.prompt span{display:inline-block}}
 /* Only the illustration area replaces the native pointer. */
 .landscape{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M21 21L32 32' stroke='white' stroke-width='7'/%3E%3Cpath d='M21 21L32 32' stroke='%230b4948' stroke-width='4.5'/%3E%3Ccircle cx='14' cy='14' r='11' fill='%23aff6e4' fill-opacity='.22' stroke='white' stroke-width='4.5'/%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%230b4948' stroke-width='2.4'/%3E%3Cpath d='M8 12Q9 8 13 8' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='14' cy='14' r='1.7' fill='%23d55c32'/%3E%3C/g%3E%3C/svg%3E") 14 14,zoom-in}
-.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:multiply}
 .caption{pointer-events:none;z-index:4}
 .landscape.inspecting .caption{top:49%;left:50%;bottom:auto;transform:translate(-50%,-50%);width:min(47%,490px);min-height:0}
 .intro{transition:opacity .18s ease,filter .18s ease}
@@ -105,50 +104,75 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 <script is:inline>
 (()=>{
  const root=document.querySelector('.landscape'),lens=root.querySelector('.lens'),buttons=[...root.querySelectorAll('.item')],views=[...root.querySelectorAll('.reveal')],readings=[...root.querySelectorAll('.discovery')]
- // Trace recent motion as a fine ink stroke interrupted by sample points.
+ // Dwell is local to the hero. No pointer history survives a reset.
  const canvas=root.querySelector('.ink'),ctx=canvas.getContext('2d')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let points=[],raf=0,distance=0
+ let trail=[],cooling=[],spot=null,raf=0
+ function clear(){ctx.clearRect(0,0,canvas.width,canvas.height)}
+ function reset(){
+  cancelAnimationFrame(raf);raf=0;trail=[];cooling=[];spot=null;clear()
+  lens.style.removeProperty('box-shadow')
+ }
  function fit(){
+  reset()
   const d=Math.min(devicePixelRatio||1,2)
   canvas.width=Math.round(root.clientWidth*d);canvas.height=Math.round(root.clientHeight*d)
-  ctx.setTransform(d,0,0,d,0,0);points=[];distance=0
+  ctx.setTransform(d,0,0,d,0,0)
  }
  fit()
  new ResizeObserver(fit).observe(root)
- function draw(time){
-  ctx.clearRect(0,0,root.clientWidth,root.clientHeight)
-  points=points.filter(p=>time-p.t<510)
-  for(let i=1;i<points.length;i++){
-   const a=points[i-1],b=points[i],life=Math.min(1,1-(time-b.t)/510)
-   if(b.start)continue
-   ctx.globalAlpha=.72*life*life
-   ctx.lineWidth=.55+1.05*life
-   ctx.strokeStyle='#0b6762';ctx.lineCap='round'
-   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()
-   if(b.dot){
-    ctx.fillStyle=b.accent?'#d15a34':'#08605c'
-    ctx.beginPath();ctx.arc(b.x,b.y,(b.accent?3.8:2.65)*Math.sqrt(life),0,2*Math.PI);ctx.fill()
-   }
-  }
-  ctx.globalAlpha=1
-  raf=points.length?requestAnimationFrame(draw):0
+ function warmth(p,t){return Math.min(1,Math.max(0,(t-p.start-110)/1700))}
+ function bloom(p,h){
+  if(h<=0)return
+  const radius=24+67*Math.sqrt(h)
+  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,radius)
+  g.addColorStop(0,'rgba(238,42,37,'+(.72*h*h)+')')
+  g.addColorStop(.23,'rgba(255,82,37,'+(.47*h)+')')
+  g.addColorStop(.56,'rgba(255,171,38,'+(.29*h)+')')
+  g.addColorStop(1,'rgba(255,204,72,0)')
+  ctx.fillStyle=g
+  ctx.fillRect(p.x-radius,p.y-radius,radius*2,radius*2)
  }
- let count=0
- root.addEventListener('pointermove',e=>{
+ function draw(t){
+  raf=0;clear()
+  cooling=cooling.filter(p=>t-p.end<1250)
+  for(const p of cooling)bloom(p,p.heat*(1-(t-p.end)/1250)**2)
+  const h=spot?warmth(spot,t):0
+  if(spot)bloom(spot,h)
+  // The enlarged illustration covers the cursor, so show warmth around its rim.
+  if(!lens.hidden&&h>0)lens.style.boxShadow='0 8px 23px #12333436,0 0 '+(12+30*h)+'px '+(12*h)+'px rgba(255,'+Math.round(160-105*h)+',35,'+(.48*h)+')'
+  else lens.style.removeProperty('box-shadow')
+  trail=trail.filter(p=>t-p.t<230)
+  ctx.lineCap='round';ctx.lineWidth=1.15
+  for(let i=1;i<trail.length;i++){
+   const a=trail[i-1],b=trail[i]
+   if(b.t-a.t>85)continue
+   ctx.strokeStyle='rgba(11,103,98,'+(.21*(1-Math.max(0,t-b.t)/230)**2)+')'
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()
+  }
+  if(trail.length||cooling.length||(spot&&h<1))raf=requestAnimationFrame(draw)
+ }
+ function track(e){
   if(e.pointerType!=='mouse'||reduced.matches)return
   const rect=root.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,t=performance.now()
-  const a=points.at(-1),start=!a||t-a.t>95,step=start?0:Math.hypot(x-a.x,y-a.y)
-  if(!start&&step<2)return
-  distance=start?0:distance+step
-  const dot=distance>=31
-  if(dot){distance%=31;count++}
-  points.push({x,y,t,dot,accent:count%4===0,start})
+  if(!spot||Math.hypot(x-spot.x,y-spot.y)>16){
+   if(spot&&warmth(spot,t)>.06){
+    cooling.push({...spot,end:t,heat:warmth(spot,t)})
+    if(cooling.length>8)cooling.shift()
+   }
+   spot={x,y,start:t}
+  }
+  const last=trail.at(-1)
+  if(!last||Math.hypot(x-last.x,y-last.y)>1.5)trail.push({x,y,t})
   if(!raf)raf=requestAnimationFrame(draw)
- })
- function resetTrail(){points=[];distance=0;ctx.clearRect(0,0,root.clientWidth,root.clientHeight)}
- root.addEventListener('pointerleave',resetTrail)
- reduced.addEventListener('change',resetTrail)
+ }
+ root.addEventListener('pointerenter',track)
+ root.addEventListener('pointermove',track)
+ root.addEventListener('pointerleave',reset)
+ root.addEventListener('pointercancel',reset)
+ window.addEventListener('blur',reset)
+ document.addEventListener('visibilitychange',reset)
+ reduced.addEventListener('change',reset)
  let current=-1
  function place(b,e){
  const area=root.getBoundingClientRect(),r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2
@@ -164,7 +188,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
  current=i
  root.classList.toggle("inspecting",i>=0)
  buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));views[j].hidden=readings[j].hidden=i!==j})
- lens.hidden=i<0;root.querySelector('.prompt').hidden=i>=0
+ lens.hidden=i<0
  }
  if(i>=0)place(buttons[i],e)
  }

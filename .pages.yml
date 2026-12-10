@@ -34,6 +34,10 @@ content:
     type: string
   - name: github
     type: string
+  - name: spotify
+    label: Spotify link
+    type: string
+    description: Paste an https://open.spotify.com/ link. Leave blank to hide Spotify in the footer.
   - name: resume
     type: string
 - name: projects

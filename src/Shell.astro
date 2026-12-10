@@ -5,6 +5,8 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import './site.css';
+const spotify = p.spotify?.trim()
+const showSpotify = spotify && /^https:\/\/open\.spotify\.com\/[^\s]+$/i.test(spotify)
 const {title,description=p.bio}=Astro.props;
 ---
 <!doctype html>
@@ -15,5 +17,5 @@ const {title,description=p.bio}=Astro.props;
 <nav><a href="/#projects">Work</a><a href="/#about">About</a><a href="/#posts">Field notes</a>{p.resume&&<a href={p.resume}>Résumé <i class="out" aria-hidden="true"></i></a>}<a href="#contact">Contact</a></nav></header>
 <main id="main"><slot/></main>
 <footer id="contact"><div><small>Contact</small><h2>Get in touch.</h2>{p.email&&<a class="email" href={'mailto:'+p.email}>{p.email} <i class="out" aria-hidden="true"></i></a>}</div>
-<div class="links">{p.linkedin&&<a href={p.linkedin}>LinkedIn <i class="out" aria-hidden="true"></i></a>}{p.github&&<a href={p.github}>GitHub <i class="out" aria-hidden="true"></i></a>}<a href="#top">Back to top</a></div></footer>
+<div class="links">{p.linkedin&&<a href={p.linkedin}>LinkedIn <i class="out" aria-hidden="true"></i></a>}{p.github&&<a href={p.github}>GitHub <i class="out" aria-hidden="true"></i></a>}{showSpotify&&<a href={spotify}>Spotify <i class="out" aria-hidden="true"></i></a>}<a href="#top">Back to top</a></div></footer>
 </body></html>

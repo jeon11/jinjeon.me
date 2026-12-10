@@ -1,14 +1,12 @@
 {
   "name": "Jin Jeon",
-  "role": "Mixed-methods UX researcher",
+  "role": "Mixed Methods Researcher",
   "intro": "I like figuring out how people",
-  "bio": "I’m Jin, a mixed-methods UX researcher at Hubble. I study where AI can help people navigate complex B2B workflows. I bring patterns in large datasets to life through the stories people share in interviews.",
-  "about": "At Hubble, I help shape AI-first research tools, from study planning to interview analysis. I’m especially interested in where researchers welcome automation and where they want to stay hands-on. Previously at Microsoft, I studied how developers worked across Azure’s data tools and where complex workflows slowed them down.",
-  "education": "M.S. in Human Centered Design & Engineering, University of Washington · B.A. in Cognitive Science, UC Berkeley",
-  "email": "jinjeon@berkeley.edu",
-  "linkedin": "https://www.linkedin.com/in/jinjeon/",
-  "github": "https://github.com/jeon11",
-  "resume": "",
   "emphasis": "figure things out.",
-  "heroImage": ""
+  "bio": "I’m Jin, a mixed-methods UX researcher at Hubble. I study where AI can help people navigate complex B2B workflows. I bring patterns in large datasets to life through the stories people share in interviews.",
+  "email": "jinjeon@berkeley.edu",
+  "about": "At Hubble, I help shape AI-first research tools, from study planning to interview analysis. I’m especially interested in where researchers welcome automation and where they want to stay hands-on. Previously at Microsoft, I studied how developers worked across Azure’s data tools and where complex workflows slowed them down.",
+  "education": "M.S. in Human Centered Design & Engineering, University of Washington\nB.A. in Cognitive Science, UC Berkeley",
+  "linkedin": "https://www.linkedin.com/in/jinjeon/",
+  "github": "https://github.com/jeon11"
 }

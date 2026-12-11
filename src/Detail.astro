@@ -6,8 +6,8 @@ const isWork=kind==='project'
 const headings=x.headings.filter(h=>h.depth===2 && h.text.trim())
 ---
 <Shell title={x.title} description={x.summary}>
-<div class="lead"><a href={isWork?'/#projects':'/#posts'}>{isWork?'Projects':'Field notes'}</a>
-<small>{x.company||'Field notes'} · {x.year}{x.nda?' · NDA':''}</small><h1>{x.title}</h1>{x.summary&&<p>{x.summary}</p>}</div>
+<div class="lead"><a href={isWork?'/#projects':'/#posts'}>{isWork?'Projects':'Notebooks'}</a>
+<small>{x.company||'Notebooks'} · {x.year}{x.nda?' · NDA':''}</small><h1>{x.title}</h1>{x.summary&&<p>{x.summary}</p>}</div>
 <div class="annotation">{({
 'sap':'What gets lost when we watch someone compare just two rows instead of an entire spreadsheet?',
 'alaska-airlines':'Where does the journey actually start? For a passenger, it might be long before booking a ticket.',

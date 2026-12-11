@@ -36,7 +36,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 </div>)}
 </div></div>
 <div class="observations" role="region" aria-label="Your exploration" hidden>
- <div class="obs-head"><small>Researcher mode</small><button type="button" class="finish">Close ×</button></div>
+ <div class="obs-head"><small>Explore mode</small><button type="button" class="finish">Close ×</button></div>
  <h2>Your exploration</h2>
  <div class="obs-grid">
   <div>
@@ -468,7 +468,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 window.addEventListener('pagehide',suspend)
 document.addEventListener('DOMContentLoaded',()=>{
  const link=document.createElement('button')
- link.type='button';link.className='session-switch';link.textContent='Your exploration';link.title='Researcher mode (R)'
+ link.type='button';link.className='session-switch';link.textContent='Your exploration';link.title='Explore mode (R)'
  link.onclick=()=>{if(!review)toggle.click();root.scrollIntoView({block:'center',behavior:'instant'});requestAnimationFrame(()=>panel.querySelector('.finish').focus({preventScroll:true}))}
  document.querySelector('footer > div')?.append(link)
 })

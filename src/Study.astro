@@ -23,7 +23,7 @@ const num=(i)=>String(i+1).padStart(2,'0')
 <div class="rail" role="navigation" aria-label="Study chapters">
 <small>In this study</small>
 <div class="anchors">{d.chapters.map((c,i)=><a href={'#part'+(i+1)}><span>{num(i)}</span>{c.label}</a>)}</div>
-<div class="railnote">Turn on <button id="notesSwitch">Researcher mode</button> to see why I made these choices.</div>
+<div class="railnote">Turn on <button id="notesSwitch">Explore mode</button> to see why I made these choices.</div>
 </div>
 <div class="bodycopy">
 {d.chapters.map((c,i)=><div class="chapter" id={'part'+(i+1)}>

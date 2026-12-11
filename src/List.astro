@@ -4,7 +4,7 @@ import Art from './Art.astro'
 const {writing=false,standalone=false}=Astro.props
 const Heading=standalone?'h1':'h2'
 ---
-{writing?<section id="posts"><Heading>Field notes</Heading>
+{writing?<section id="posts"><Heading>Notebooks</Heading>
 <div class="annotation">Before I trust a result, I want to know who was missing from the sample.</div>
 {posts.map(x=><a class="essay" href={'/post/'+x.slug+'/'}><small>{x.year}</small><span>{x.title}</span><span><i class="out" aria-hidden="true"></i></span></a>)}</section>:
 <section id="projects"><div class="bar"><Heading>Selected work</Heading><div class="filters" aria-label="Filter by research method" role="group">{['All','Generative','Evaluative','Quantitative'].map((f,i)=><button aria-pressed={i===0} data-filter={f}>{f}</button>)}</div></div>

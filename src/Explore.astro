@@ -35,9 +35,9 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 {i===7&&<div class="page"><span>What changed?</span><span>Who else helps?</span><span>Show me how.</span></div>}
 </div>)}
 </div></div>
-<div class="observations" role="region" aria-label="Your exploration" hidden>
+<div class="observations" role="region" aria-label="Your interaction heatmap" hidden>
  <div class="obs-head"><small>Explore mode</small><button type="button" class="finish">Close ×</button></div>
- <h2>Your exploration</h2>
+ <h2>Your interaction heatmap</h2>
  <div class="obs-grid">
   <div>
    <canvas class="route" width="760" height="426" aria-label="Pointer path and dwell heatmap of this hero"></canvas>
@@ -136,7 +136,6 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 #main .mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #main .ink{z-index:7}
 #main .tracking,#main .tracking *{cursor:none!important}
-#main .pointer{position:absolute;top:0;left:0;width:33px;height:33px;pointer-events:none;z-index:8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M21 21L32 32' stroke='white' stroke-width='7'/%3E%3Cpath d='M21 21L32 32' stroke='%230b4948' stroke-width='4.5'/%3E%3Ccircle cx='14' cy='14' r='11' fill='%23aff6e4' fill-opacity='.22' stroke='white' stroke-width='4.5'/%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%230b4948' stroke-width='2.4'/%3E%3Cpath d='M8 12Q9 8 13 8' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='14' cy='14' r='1.7' fill='%23d55c32'/%3E%3C/g%3E%3C/svg%3E") center/contain;will-change:transform}
 #main .lens{transform:translate(-50%,-50%);animation:openGlass .28s ease-out;transform-origin:center}
 @keyframes openGlass{from{opacity:0;transform:translate(-50%,-50%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(hover:none){#main .mist{opacity:.48}}
@@ -148,8 +147,8 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 #main .sample{position:absolute;left:0;top:0;transform-origin:0 0;background:radial-gradient(ellipse at 0 45%,#f9dbc1,transparent 54%),radial-gradient(ellipse at 98% 47%,#c4e2f5,transparent 54%),radial-gradient(ellipse at 52% 100%,#bfeade,transparent 62%),#fffaf1}
 #main .sample .intro{position:absolute;transform:none;opacity:1;filter:none;transition:none}
 #main .sample .piece{position:absolute;transform:translate(-50%,-50%) rotate(var(--angle)) scale(1.11)}
-#main .tracking:not(.inspecting) .pointer{display:none}
-#main .inspecting .optic{display:none}
+#main .inspecting .optic .aperture{visibility:hidden}
+#main .inspecting .optic{backdrop-filter:contrast(1.04) saturate(1.06)}
 @media(hover:none){#main .item.found .piece{filter:none}}
 
 #main .landscape {width:var(--screen,100%);left:50%;transform:translateX(-50%)}
@@ -188,9 +187,9 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 (()=>{
  const root=document.querySelector('.landscape'),lens=root.querySelector('.lens'),buttons=[...root.querySelectorAll('.item')],views=[...root.querySelectorAll('.reveal')],readings=[...root.querySelectorAll('.discovery')]
  const canvas=root.querySelector('.ink'),ctx=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const mist=document.createElement('canvas'),fog=mist.getContext('2d'),cursor=document.createElement('span')
-cursor.className='pointer';cursor.hidden=true;mist.className='mist'
-root.append(mist,cursor)
+const mist=document.createElement('canvas'),fog=mist.getContext('2d')
+mist.className='mist'
+root.append(mist)
 let current=-1,timer,rects=[],aim=null,pos=null,anchor=null,start=0,frame=0,prev=0,trail=[],last=null
 const found=new Set()
 const glass=document.createElement('div')
@@ -257,7 +256,7 @@ const glow=document.createElement('canvas'),gc=glow.getContext('2d')
 glow.width=glow.height=112
 glow.style.cssText='position:absolute;top:0;left:0;width:196px;height:196px;pointer-events:none;z-index:7'
 glow.setAttribute('aria-hidden','true')
-root.insertBefore(glow,cursor)
+root.insertBefore(glow,glass)
 const ramp=gc.createLinearGradient(0,0,112,0)
 ;['#ff351d','#ff8832','#ffe450','#51e8bf','#45b1ff65','#5766ff00'].forEach((c,i)=>ramp.addColorStop([0,.23,.43,.64,.82,1][i],c))
 gc.fillStyle=ramp;gc.fillRect(0,0,112,1)
@@ -309,7 +308,6 @@ function draw(t){
  const dx=aim.x-pos.x,dy=aim.y-pos.y
  const lag=edge&&!reduced.matches?Math.min(Math.exp(-dt/72),15/(Math.hypot(dx,dy)||1)):0
  pos={x:aim.x-dx*lag,y:aim.y-dy*lag}
- cursor.style.transform='translate3d('+(pos.x-13)+'px,'+(pos.y-13)+'px,0)'
  k=Math.min(1,Math.max(0,(t-start)/1450))
  if(!reduced.matches&&(!last||Math.hypot(last.x-pos.x,last.y-pos.y)>21)){
  trail.push(last={...pos,t,k})
@@ -342,7 +340,7 @@ function draw(t){
 }
 function leave(){
  if(aim&&last&&!reduced.matches)trail.push({...pos,t:performance.now(),k:Math.min(1,(performance.now()-start)/1450)})
- aim=anchor=last=null;cursor.hidden=true;root.classList.remove('tracking');wake()
+ aim=anchor=last=null;glass.hidden=true;root.classList.remove('tracking');wake()
 }
 root.onpointermove=e=>{
  if(review)return
@@ -354,8 +352,8 @@ root.onpointermove=e=>{
  if(anchor&&now-start>260&&!reduced.matches)trail.push({...anchor,t:now,k:Math.min(1,(now-start)/1450)})
  anchor=aim;start=now
  }
- if(cursor.hidden){pos=aim;cursor.style.transform='translate3d('+(pos.x-13)+'px,'+(pos.y-13)+'px,0)'}
- cursor.hidden=false;root.classList.add('tracking');wake()
+ if(glass.hidden){pos=aim;refract()}
+ root.classList.add('tracking');wake()
 }
 root.onpointerleave=leave
 window.addEventListener('blur',()=>{leave();closeView()})
@@ -468,7 +466,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 window.addEventListener('pagehide',suspend)
 document.addEventListener('DOMContentLoaded',()=>{
  const link=document.createElement('button')
- link.type='button';link.className='session-switch';link.textContent='Your exploration';link.title='Explore mode (R)'
+ link.type='button';link.className='session-switch';link.textContent='View heatmap';link.title='Explore mode (R)'
  link.onclick=()=>{if(!review)toggle.click();root.scrollIntoView({block:'center',behavior:'instant'});requestAnimationFrame(()=>panel.querySelector('.finish').focus({preventScroll:true}))}
  document.querySelector('footer > div')?.append(link)
 })

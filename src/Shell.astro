@@ -5,16 +5,27 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import './site.css';
+const measurementId = p.analyticsId?.trim().toUpperCase()
+const analytics = /^G-[A-Z0-9]{5,20}$/.test(measurementId ?? '') && import.meta.env.PROD
+const resume = p.resume?.trim()
 const spotify = p.spotify?.trim()
 const showSpotify = spotify && /^https:\/\/open\.spotify\.com\/[^\s]+$/i.test(spotify)
 const {title,description=p.bio}=Astro.props;
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="icon" href="/jj.svg"/><title>{title} · {p.name}</title></head>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="icon" href="/jj.svg"/><title>{title} · {p.name}</title>
+{analytics && <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id='+measurementId}></script>}
+{analytics && <script is:inline define:vars={{measurementId}}>
+  window.dataLayer = window.dataLayer || []
+  function gtag(){window.dataLayer.push(arguments)}
+  gtag('js', new Date())
+  gtag('config', measurementId, { allow_google_signals: false, allow_ad_personalization_signals: false })
+</script>}
+</head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/"><img src="/jj.svg" width="59" height="37" alt=""/>{p.name}</a><Mode/>
-<nav><a href="/#projects">Work</a><a href="/#about">About</a><a href="/#posts">Notebooks</a>{p.resume&&<a href={p.resume}>Résumé <i class="out" aria-hidden="true"></i></a>}<a href="#contact">Contact</a></nav></header>
+<nav><a href="/#projects">Work</a><a href="/#about">About</a><a href="/#posts">Notebooks</a>{resume&&<a href={resume} target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <i class="out" aria-hidden="true"></i></a>}<a href="#contact">Contact</a></nav></header>
 <main id="main"><slot/></main>
 <footer id="contact"><div><small>Contact</small><h2>Get in touch.</h2>{p.email&&<a class="email" href={'mailto:'+p.email}>{p.email} <i class="out" aria-hidden="true"></i></a>}</div>
 <div class="links">{p.linkedin&&<a href={p.linkedin}>LinkedIn <i class="out" aria-hidden="true"></i></a>}{p.github&&<a href={p.github}>GitHub <i class="out" aria-hidden="true"></i></a>}{showSpotify&&<a href={spotify}>Spotify <i class="out" aria-hidden="true"></i></a>}<a href="#top">Back to top</a></div></footer>

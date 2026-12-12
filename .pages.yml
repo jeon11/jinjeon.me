@@ -39,7 +39,15 @@ content:
     type: string
     description: Paste an https://open.spotify.com/ link. Leave blank to hide Spotify in the footer.
   - name: resume
+    label: Résumé (PDF)
+    type: file
+    description: Upload a public PDF to show Résumé in the top menu. Clear this field to hide the link.
+    options:
+      extensions: [pdf]
+  - name: analyticsId
+    label: Google Analytics measurement ID
     type: string
+    description: Paste the G- ID from your GA4 web stream to enable Google Analytics across the site. Leave blank to disable. Never enter a password or API secret.
 - name: projects
   label: Case studies
   type: collection

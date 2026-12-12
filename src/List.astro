@@ -8,7 +8,7 @@ const Heading=standalone?'h1':'h2'
 <div class="annotation">Before I trust a result, I want to know who was missing from the sample.</div>
 {posts.map(x=><a class="essay" href={'/post/'+x.slug+'/'}><small>{x.year}</small><span>{x.title}</span><span><i class="out" aria-hidden="true"></i></span></a>)}</section>:
 <section id="projects"><div class="bar"><Heading>Selected work</Heading><div class="filters" aria-label="Filter by research method" role="group">{['All','Generative','Evaluative','Quantitative'].map((f,i)=><button aria-pressed={i===0} data-filter={f}>{f}</button>)}</div></div>
-<div class="annotation">Try filtering by method. Navigating Cancer fits two categories, because I used interviews to explore the problem and usability tests to evaluate the design.</div><div class="grid">{projects.map(x=><a class="card" data-method={x.method||''} href={'/project/'+x.slug+'/'}><Art {...x}/><div class="meta"><small>{x.company}{x.nda?' · NDA':''}</small><small>{x.year}</small></div><h3>{x.card} <span><i class="out" aria-hidden="true"></i></span></h3><p>{x.cardSummary}</p></a>)}</div></section>}
+<div class="grid">{projects.map(x=><a class="card" data-method={x.method||''} href={'/project/'+x.slug+'/'}><Art {...x}/><div class="meta"><small>{x.company}{x.nda?' · NDA':''}</small><small>{x.year}</small></div><h3>{x.card} <span><i class="out" aria-hidden="true"></i></span></h3><p>{x.cardSummary}</p></a>)}</div></section>}
 <script>
 const filters=document.querySelectorAll('button[data-filter]')
 filters.forEach(b=>b.addEventListener('click',()=>{

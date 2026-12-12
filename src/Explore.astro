@@ -41,7 +41,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
  <div class="obs-grid">
   <div>
    <canvas class="route" width="760" height="426" aria-label="Pointer path and dwell heatmap of this hero"></canvas>
-   <div class="obs-key"><span>Pointer path</span><span>Brief to longer pauses</span></div>
+   <div class="obs-key"><span>Pointer path</span><span class="duration">Brief<i aria-hidden="true"></i>Long</span></div>
   </div>
   <div class="obs-list">
    <strong class="count"></strong>
@@ -49,10 +49,9 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
    <p class="insight"></p>
   </div>
  </div>
- <div class="obs-foot"><span>Only on this page. Refresh to clear.</span><button type="button" class="reset">Reset data</button></div>
+ <div class="obs-foot"><button type="button" class="reset">Reset data</button></div>
 </div>
 </div>
-<div class="inventory">{objects.map(([name,title,copy],i)=><div class="entry"><span class="piece" style={'--pos:'+(i%4*100/3)+'% '+(i>3?100:0)+'%'}></span><div><h3>{title}</h3>{copy}</div></div>)}</div>
 </div>
 <style>
 .landscape{position:relative;isolation:isolate;height:clamp(510px,43vw,630px);display:grid;place-items:center;background:radial-gradient(ellipse at 12% 37%,#faeee490,transparent 35%),radial-gradient(ellipse at 84% 47%,#e5f2f58a,transparent 40%),radial-gradient(ellipse at 46% 53%,#e5f7ef73,transparent 65%)}
@@ -89,15 +88,12 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 @keyframes fade{to{opacity:0;transform:translateY(-8%)}}
 @keyframes light{0%{opacity:.1}60%{opacity:1;stroke-width:3}100%{opacity:1}}
 @keyframes appear{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
-.inventory{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;border-top:1px solid #d9e4e1;padding:32px 0}
-:global(.research) .inventory{display:grid}
-.entry{display:grid;grid-template-columns:70px 1fr;align-items:start;gap:14px;color:#425254;font-size:15px}.entry h3{font-size:19px;letter-spacing:-.035em;margin:5px 0;color:#063f40}
 @media(max-width:1100px){.caption{width:35%;bottom:2%}.obj2{left:25%}.obj7{left:75%}.intro{width:61%}.landscape{height:550px}.intro h1{font-size:4.4vw}}
 @media(max-width:760px){
 .landscape{display:flex;flex-direction:column;justify-content:center;height:600px;padding:0 2% 60px}
 .item{top:11%;width:min(22%,112px);left:13%}.obj5,.obj2{left:37%}.obj3,.obj4{left:62%}.obj6,.obj7{left:86%}.obj1,.obj2,.obj4,.obj7{top:72%}
 .intro{width:100%;transform:translateY(-4%)}.intro h1{font-size:clamp(30px,7.5vw,46px);margin:13px auto}.intro small{font-size:10px}.intro p{font-size:15px;max-width:46ch}
-.caption{width:96%;bottom:0;min-height:18%}.lens{width:126px}.page{font-size:14px}.inventory{grid-template-columns:1fr}.entry{grid-template-columns:54px 1fr}.lens:before{width:22%}
+.caption{width:96%;bottom:0;min-height:18%}.lens{width:126px}.page{font-size:14px}.lens:before{width:22%}
 }
 @media(max-width:380px){.landscape{height:650px}.intro p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.landscape *{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
@@ -166,15 +162,16 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 .obs-grid{display:grid;grid-template-columns:1.42fr 1fr;gap:22px;align-items:start}
 .route{width:100%;display:block;border:1px solid #dce7e4;border-radius:15px;background:radial-gradient(ellipse at 0 40%,#ffeadb,transparent 60%),linear-gradient(145deg,#f9faf9,#e4f5ef 60%,#e0eef9)}
 .obs-key,.obs-foot{color:#496663;font-size:12px}
-.obs-key{margin-top:8px;justify-content:start;gap:14px;flex-wrap:wrap;font-size:11px}
-.obs-key span:before{content:"";vertical-align:middle;display:inline-block;margin-right:6px;width:19px;height:2px;background:#1e6a69}
-.obs-key span+span:before{width:33px;height:7px;border-radius:8px;background:linear-gradient(90deg,#94d9ef,#8dd8ba,#ffcf62,#ed6648)}
+.obs-key{margin-top:8px;justify-content:start;gap:6px 14px;flex-wrap:wrap;font-size:11px}
+.obs-key span:first-child:before{content:"";vertical-align:middle;display:inline-block;margin-right:6px;width:19px;height:2px;background:#1e6a69}
+.obs-key .duration{display:inline-flex;align-items:center;gap:6px}
+.obs-key .duration i{display:block;width:clamp(58px,6vw,90px);height:7px;border-radius:8px;background:linear-gradient(90deg,#94d9ef,#8dd8ba,#ffcf62,#ed6648)}
 .obs-list{font-size:14px;line-height:1.35}
 .obs-list ol{margin:9px 0 0;padding:0;max-height:165px;overflow:auto}
 .obs-list li{font-size:13px;padding:3px 0;border-top:1px solid #e1ece7;font-variant-numeric:tabular-nums}
 .obs-list li span:last-child{color:#626d70}
 .obs-list p{margin:10px 0 0;color:#825037;font-size:14px}
-.obs-foot{border-top:1px solid #dce7e4;margin-top:18px;padding-top:12px}
+.obs-foot{justify-content:flex-end;border-top:1px solid #dce7e4;margin-top:18px;padding-top:12px}
 .session-switch{display:block;margin:18px auto 0}
 @media(max-width:930px){#main .observations{width:min(80%,600px);padding:16px 20px}.obs-grid{gap:12px}}
 @media(max-width:760px){#main .observations{width:min(92%,410px);max-height:82%;overflow:auto;padding:14px 17px}.obs-grid{grid-template-columns:1fr}.route{max-height:195px;object-fit:contain}.obs-list ol{max-height:90px}.obs-foot{font-size:11px;margin-top:12px}#main .observations h2{margin:2px 0 10px}.obs-list p{font-size:13px}.obs-key{margin-top:4px}}

@@ -2,7 +2,7 @@
   "title": "Tracking symptoms",
   "year": "2020",
   "order": 4,
-  "draft": false,
+  "published": true,
   "company": "Navigating Cancer",
   "summary": "What should a health tracker ask of someone whose fingertips are too numb to type?",
   "method": "Generative, Evaluative",

@@ -2,7 +2,7 @@
   "title": "What makes a seat upgrade",
   "year": "2020",
   "order": 2,
-  "draft": false,
+  "published": true,
   "company": "Alaska Airlines",
   "summary": "A traveler can book exactly the seat they wanted and still feel let down. What happens when the services they expected disappear?",
   "method": "Generative",

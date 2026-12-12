@@ -7,8 +7,6 @@ draft: false
 
 **See full repo at <https://github.com/jeon11/use-glove-narrative.git>**
   
-**Note:** The results are shown in the [poster](/project/conference/)
-
 ## Overview
 
 **Google’s Universal Sentence Encoder (USE)** provides 512-dimension vectors for each input that are pre-trained on large corpus, and can be plugged into a variety of different task models, such as sentiment analysis, classification, and etc. It is speed-efficient without losing task accuracy, and also provides embeddings not just for word level, but also for phrases, sentences, and even paragraphs. However, the more the words are given as input, the more likely each word meaning gets diluted.

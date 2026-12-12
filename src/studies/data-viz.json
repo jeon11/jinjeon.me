@@ -2,7 +2,7 @@
   "title": "What a chart",
   "year": "2021",
   "order": 5,
-  "draft": false,
+  "published": false,
   "company": "Data visualization",
   "summary": "A form completion rate and a word cloud both compress hundreds of choices into a glance. What gets lost along the way?",
   "method": "Quantitative",

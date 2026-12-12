@@ -54,6 +54,11 @@ content:
   path: src/studies
   filename: '{primary}.json'
   fields:
+  - name: published
+    label: Published
+    type: boolean
+    default: false
+    description: Turn on to show this project on the website. Turn off to hide the card and project page after saving.
   - name: card
     type: string
     required: true
@@ -64,10 +69,6 @@ content:
   - name: order
     label: Sort order
     type: number
-  - name: draft
-    label: Hide from site
-    type: boolean
-    default: true
   - name: year
     type: string
   - name: method

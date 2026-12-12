@@ -1,0 +1,85 @@
+{
+  "title": "What could AI do",
+  "emphasis": "inside a notebook?",
+  "company": "Microsoft",
+  "year": "2022–2023",
+  "category": "Data Copilot · VS Code",
+  "card": "Data Copilot for data scientists in VS Code",
+  "cardSummary": "I led eight months of research into when a notebook assistant could help data scientists more than a separate chat window.",
+  "order": 0,
+  "method": "Generative, Evaluative, Quantitative",
+  "nda": false,
+  "cover": "/uploads/copilot/cover.svg",
+  "summary": "A data scientist could already ask ChatGPT to write Python. Over eight months at Microsoft, I led research into what would make an assistant worth using inside Visual Studio Code.",
+  "role": "UX research lead",
+  "team": "Product, design and engineering",
+  "timeline": "8 months",
+  "methods": "Interviews, workshops, Wizard of Oz testing and Kano analysis",
+  "problem": "For experienced users, describing a query in English could take longer than writing it.",
+  "objective": "Find the point in an analysis where access to the notebook would make AI useful.",
+  "impact": "We focused Data Copilot on exploring data, refining questions and checking how an answer was produced.",
+  "questions": [
+    "When did you last need help making sense of an unfamiliar dataset?",
+    "What would an assistant need to know about your notebook to help at that point?",
+    "What would you check before sharing its answer with a colleague?"
+  ],
+  "chapters": [
+    {
+      "label": "The opportunity",
+      "title": "The blank chat box was already available",
+      "body": "In late 2022, our team was exploring how to bring ChatGPT into Microsoft’s data science tools. Product managers were keen to put working features in front of customers. I asked us to test a more basic assumption first. What would someone gain by asking the same question inside VS Code?",
+      "detail": "Our broader discovery effort included more than 55 interviews with data scientists, machine learning engineers and business decision-makers. I mapped the jobs people described, from preparing data to explaining a result to someone who had to act on it.",
+      "takeaway": "One moment stood out. A data scientist could run the same checks across dozens of columns and still be unsure which result mattered to the business. That gave us a specific place to test an assistant."
+    },
+    {
+      "label": "Concept testing",
+      "title": "I asked people to rewind to a real task",
+      "body": "In workshops, I brought the workflow map to the team. We prioritized outcomes and sketched several ways AI might help, including generating code in a notebook, suggesting a data preparation step and exploring a dataset through conversation.",
+      "detail": "Each week, I tested early concepts with storyboards and static screens. In Wizard of Oz sessions, we simulated the assistant’s responses so we could follow a participant’s next question before engineering built the interaction.",
+      "takeaway": "I kept returning to three prompts. When was the last time this would have helped? Where would you have used it? What problem would it have solved right then? If someone couldn’t place the concept in a recent task, I had a reason to question an enthusiastic first reaction."
+    },
+    {
+      "label": "Making the call",
+      "title": "A useful answer could still cost more time",
+      "body": "I introduced a Kano analysis to distinguish what people expected from what they would simply enjoy. I paired questions about how they’d feel with and without each capability with ratings of urgency and believability. Then I asked why they chose those ratings and what might make them hesitate to trust the output.",
+      "detail": "For some experienced data scientists, a plain-language coding shortcut introduced two extra jobs. They had to phrase the request precisely and then check unfamiliar code. When they already knew the SQL or Python, writing it themselves felt safer and faster. They were the ones who would have to defend the result.",
+      "takeaway": "Exploring an unfamiliar dataset was different. A quick summary could surface something they hadn’t thought to ask about. But if the assistant flagged a surprising pattern, they wanted to see which records and methods had produced it."
+    },
+    {
+      "label": "Data Copilot",
+      "title": "Let people follow a hunch and check the work",
+      "body": "I recommended centering Data Copilot on a conversation about the active notebook in VS Code. A data scientist could start with a broad question, inspect the data behind a suggestion and narrow the question without restating the setup.",
+      "detail": "We wanted the assistant to show the source columns, filters and generated query, with a preview before applying a change. That gave the person responsible for the analysis a way to challenge the result.",
+      "takeaway": "The example below recreates that decision with fictional delivery data. A difference in shipping time looks meaningful until you separate standard and express orders. Switch between the three steps to see why a follow-up matters.",
+      "artifacts": [
+        {
+          "name": "1 · Ask",
+          "image": "/uploads/copilot/ask.svg",
+          "alt": "Two groups of four orders. East averages three days and West averages five days.",
+          "caption": "The first answer is correct for these eight orders. It leaves open whether the regions shipped comparable orders."
+        },
+        {
+          "name": "2 · Inspect",
+          "image": "/uploads/copilot/inspect.svg",
+          "alt": "East has three express orders and one standard order. West has one express and three standard orders.",
+          "caption": "Looking at the rows reveals a different mix of shipping methods. The original query grouped only by region."
+        },
+        {
+          "name": "3 · Refine",
+          "image": "/uploads/copilot/refine.svg",
+          "alt": "Express deliveries take two days in both regions. Standard deliveries take six days in both regions.",
+          "caption": "Once we compare like with like, the two-day difference disappears in this example. The analyst can now explain what changed."
+        }
+      ]
+    },
+    {
+      "label": "Reflection",
+      "title": "The most useful answer led to a better question",
+      "body": "The research changed what we wanted to prototype. We had started with a broad request to put ChatGPT into a developer tool. We came away with a specific job for Data Copilot. Help a data scientist decide what to investigate next, and make it easy to check the analysis behind each suggestion.",
+      "detail": "That experience still shapes how I study AI at Hubble. When someone tells me an AI summary saves time, I ask them to show me what they checked before they shared it.",
+      "takeaway": ""
+    }
+  ],
+  "disclosure": "This account summarizes concept research. The diagrams use invented data and do not reproduce Microsoft product screens or participant materials.",
+  "published": true
+}

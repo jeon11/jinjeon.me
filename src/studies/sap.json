@@ -2,7 +2,7 @@
   "title": "How buyers compare bids",
   "year": "2021",
   "order": 1,
-  "draft": false,
+  "published": true,
   "company": "SAP",
   "summary": "How do you study a buying decision when company policy keeps you from seeing the software buyers use?",
   "method": "Generative",

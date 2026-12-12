@@ -4,7 +4,7 @@ import Art from './Art.astro'
 const {data:d,slug}=Astro.props
 const num=(i)=>String(i+1).padStart(2,'0')
 ---
-<Shell title={d.title+' '+d.emphasis+' · '+d.company} description={d.summary}>
+<Shell showMode={false} title={d.title+' '+d.emphasis+' · '+d.company} description={d.summary}>
 <div class="study">
 <div class="summary">
 <div class="title">
@@ -23,7 +23,6 @@ const num=(i)=>String(i+1).padStart(2,'0')
 <div class="rail" role="navigation" aria-label="Study chapters">
 <small>In this study</small>
 <div class="anchors">{d.chapters.map((c,i)=><a href={'#part'+(i+1)}><span>{num(i)}</span>{c.label}</a>)}</div>
-<div class="railnote">Turn on <button id="notesSwitch">Explore mode</button> to see why I made these choices.</div>
 </div>
 <div class="bodycopy">
 {d.chapters.map((c,i)=><div class="chapter" id={'part'+(i+1)}>
@@ -32,7 +31,6 @@ const num=(i)=>String(i+1).padStart(2,'0')
 <p>{c.body}</p><p>{c.detail}</p>
 {i===1&&d.stats?.length>0&&<div class="sample">{d.stats.map(({value:n,label:name})=><div><strong>{n}</strong><span>{name}</span></div>)}</div>}
 <p>{c.takeaway}</p>
-<div class="annotation">{c.note}</div>
 {c.artifacts?.length>0&&<div class="gallery">
 <div class="boxbar">{c.artifacts.map((a,j)=><button class="switch" aria-pressed={j===0} disabled={c.artifacts?.length===1}>{a.name}</button>)}</div>
 {c.artifacts.map((a,j)=><figure hidden={j!==0}>
@@ -63,10 +61,6 @@ const num=(i)=>String(i+1).padStart(2,'0')
  scale.onclick=()=>scale.textContent=big.classList.toggle('actual')?'Fit image':'Actual size'
  dialog.querySelector('.close').onclick=()=>dialog.close()
  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
- const mode=document.getElementById('mode'),toggle=document.getElementById('notesSwitch')
- toggle.onclick=()=>mode.click()
- const label=()=>{toggle.parentNode.firstChild.textContent=mode.getAttribute('aria-pressed')==='true'?'Hide notes with ':'Turn on ';toggle.parentNode.lastChild.textContent=mode.getAttribute('aria-pressed')==='true'?'.':' to see why I made these choices.'}
- new MutationObserver(label).observe(mode,{attributes:true,attributeFilter:['aria-pressed']});label()
  const links=[...document.querySelectorAll('.anchors a')],parts=[...document.querySelectorAll('.chapter')]
  function mark(){let k=0;parts.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>{if(i===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
  addEventListener('scroll',mark,{passive:true});mark()
@@ -89,12 +83,9 @@ const num=(i)=>String(i+1).padStart(2,'0')
 .layout{display:grid;grid-template-columns:22% minmax(0,780px);gap:7%;align-items:start;justify-content:center}
 .rail{position:sticky;top:40px;align-self:start}.anchors{margin-top:18px}.anchors a{display:flex;gap:14px;padding:9px 10px 9px 14px;font-size:16px;color:#536063;border-left:2px solid #e8eaea;align-items:center}
 .anchors span{font-size:12px;font-variant-numeric:tabular-nums}.anchors a:hover,.anchors a[aria-current]{border-color:#cc603c;color:var(--blue);font-weight:690}
-.railnote{font-size:14px;max-width:24ch;color:#62706f;margin-top:32px}.railnote button{color:var(--blue);text-decoration:underline;padding:0;font-weight:600}
 .chapter{padding:55px 0;border-top:1px solid var(--line);scroll-margin-top:28px}.chapter:first-child{padding-top:0;border:0}
 .chapter h2{font-size:clamp(32px,3.1vw,46px);letter-spacing:-.05em;line-height:1.09;margin:14px 0 22px;text-wrap:balance}
 .chapter p{margin:0 0 18px;font-size:19px;line-height:1.63;max-width:67ch;color:#334145}
-.study .annotation{max-width:100%;font-size:24px;background:#fff7ef;border-radius:4px 12px 12px 4px;border-left:2px solid #c16944;padding:18px 22px;margin:26px 0}
-.study .annotation:before{display:none}
 .sample{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;gap:15px}
 .sample div{border-top:2px solid #78a99f;padding-top:14px;font-size:15px}.sample strong{display:block;color:var(--blue);font:500 51px/1.1 var(--serif)}
 .gallery{margin:30px 0 0}.boxbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -104,8 +95,8 @@ figure{margin:0}.zoom{width:100%;display:block;position:relative;padding:14px;ba
 figcaption,.disclosure,.viewer p{font-size:15px;color:#536364;line-height:1.55;margin-top:12px}
 .disclosure{border-top:1px solid var(--line);padding-top:25px}.back{margin:25px 0 60px}
 .viewer{width:min(94vw,1300px);max-height:95dvh;border:none;border-radius:16px;padding:18px;color:#162926}.viewer::backdrop{background:#112522b8}.tools{display:flex;justify-content:space-between;margin-bottom:12px}.tools button{background:#eff4f3}.scroll{overflow:auto;max-height:64dvh}.viewer img{display:block;max-width:100%;max-height:63dvh;margin:auto}.viewer img.actual{max-width:none;max-height:none}
-@media(max-width:940px){.facts{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 42%;gap:24px}.layout{display:block}.rail{position:static;margin-bottom:28px}.anchors{display:flex;gap:5px;flex-wrap:wrap}.anchors a{padding:6px 9px;border:1px solid var(--line);border-radius:20px;font-size:14px}.anchors span,.railnote{display:none}.chapter{padding:36px 0}.overview{margin-bottom:38px}.bodycopy{max-width:780px;margin:auto}}
-@media(max-width:720px){.summary,.overview{grid-template-columns:100%;gap:22px}.summary{padding:32px 0 22px}.study h1{font-size:clamp(36px,9.5vw,52px);margin:14px 0}.study .eyebrow{font-size:10px}.eyebrow span{margin:0 2px}.facts{font-size:15px;gap:10px}.overview{padding:24px;margin:24px 0 34px}.chapter p{font-size:17px}.sample{gap:9px}.sample div{font-size:13px}.sample strong{font-size:38px}.switch{padding:8px 10px;font-size:12px}.zoom{padding:5px}.zoom span{right:3px;bottom:3px;font-size:11px;padding:4px 7px}.study .annotation{font-size:21px}.viewer{padding:12px}}
+@media(max-width:940px){.facts{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 42%;gap:24px}.layout{display:block}.rail{position:static;margin-bottom:28px}.anchors{display:flex;gap:5px;flex-wrap:wrap}.anchors a{padding:6px 9px;border:1px solid var(--line);border-radius:20px;font-size:14px}.anchors span{display:none}.chapter{padding:36px 0}.overview{margin-bottom:38px}.bodycopy{max-width:780px;margin:auto}}
+@media(max-width:720px){.summary,.overview{grid-template-columns:100%;gap:22px}.summary{padding:32px 0 22px}.study h1{font-size:clamp(36px,9.5vw,52px);margin:14px 0}.study .eyebrow{font-size:10px}.eyebrow span{margin:0 2px}.facts{font-size:15px;gap:10px}.overview{padding:24px;margin:24px 0 34px}.chapter p{font-size:17px}.sample{gap:9px}.sample div{font-size:13px}.sample strong{font-size:38px}.switch{padding:8px 10px;font-size:12px}.zoom{padding:5px}.zoom span{right:3px;bottom:3px;font-size:11px;padding:4px 7px}.viewer{padding:12px}}
 
 .glance{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.glance a{margin:0}
 .sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:24px}

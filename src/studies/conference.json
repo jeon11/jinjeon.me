@@ -2,7 +2,7 @@
   "title": "What comes to mind",
   "year": "2020",
   "order": 6,
-  "draft": false,
+  "published": false,
   "company": "Conference presentations",
   "summary": "When one memory brings back another, is it because the two ideas belong together or because we encountered them close in time?",
   "method": "Quantitative",

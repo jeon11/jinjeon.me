@@ -2,7 +2,7 @@
   "title": "After an exposure alert,",
   "year": "2021",
   "order": 3,
-  "draft": false,
+  "published": true,
   "company": "WA Notify",
   "summary": "People could understand the notification and still struggle to find the one thing they wanted next.",
   "method": "Evaluative",

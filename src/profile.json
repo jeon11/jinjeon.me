@@ -1,11 +1,11 @@
 {
   "name": "Jin Jeon",
-  "role": "Mixed Methods Researcher",
-  "intro": "I like figuring out how people",
-  "emphasis": "figure things out.",
-  "bio": "I’m Jin, a mixed-methods UX researcher at Hubble. I study where AI can help people navigate complex B2B workflows. I bring patterns in large datasets to life through the stories people share in interviews.",
+  "role": "Mixed-methods UX researcher",
+  "intro": "I study what people",
+  "emphasis": "trust AI to do.",
+  "bio": "I’m Jin, the UX researcher at Hubble. I study how researchers work with AI, from deciding when to let it ask a follow-up question to checking whether a finding holds up.",
   "email": "jinjeon@berkeley.edu",
-  "about": "At Hubble, I help shape AI-first research tools, from study planning to interview analysis. I’m especially interested in where researchers welcome automation and where they want to stay hands-on. Previously at Microsoft, I studied how developers worked across Azure’s data tools and where complex workflows slowed them down.",
+  "about": "At Hubble, a startup that builds user research tools, I work closely with product, design, and engineering. Some weeks I’m interviewing researchers to help us decide what to build. Other weeks I’m running a survey or a usability test to help the team make a call before the next release.\n\nI’ve worked on AI-moderated interviews, automated analysis, and agents that connect Hubble to other tools through MCP. One question I keep coming back to is what a researcher needs to see before they’ll stand behind an AI-generated finding.\n\nBefore Hubble, I studied how people use enterprise software at Microsoft and SAP. I’m especially drawn to projects where the team is still figuring out what the product should become.",
   "education": "M.S. in Human Centered Design & Engineering, University of Washington\nB.A. in Cognitive Science, UC Berkeley",
   "linkedin": "https://www.linkedin.com/in/jinjeon/",
   "github": "https://github.com/jeon11"

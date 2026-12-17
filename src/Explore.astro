@@ -58,8 +58,8 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 .intro{text-align:center;width:65%;transform:translateY(-5%)}
 .intro small{color:var(--blue);letter-spacing:.14em;font-size:12px}
 .intro h1{font-size:clamp(40px,4.6vw,69px);letter-spacing:-.06em;line-height:1.03;margin:17px auto}
-.intro em{display:block;color:var(--blue);font:italic 1.12em/.99 var(--serif);letter-spacing:-.05em}
-.intro p{max-width:58ch;margin:auto;color:#394545;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.intro em{display:block;color:var(--blue);margin-top:.2em;font:normal 480 .74em/1.14 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.intro p{text-wrap:balance;max-width:58ch;margin:auto;color:#394545;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
 .item{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--angle));width:var(--w);padding:0;aspect-ratio:1;border-radius:50%;background:none;cursor:none;-webkit-tap-highlight-color:transparent}
 .item:hover,.item[aria-pressed=true]{background:none}
 .piece{display:block;aspect-ratio:1;width:100%;background:var(--sheet) var(--pos)/400% 200% no-repeat;mask-image:radial-gradient(ellipse,#000 62%,transparent 73%)}
@@ -92,7 +92,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 @media(max-width:760px){
 .landscape{display:flex;flex-direction:column;justify-content:center;height:600px;padding:0 2% 60px}
 .item{top:11%;width:min(22%,112px);left:13%}.obj5,.obj2{left:37%}.obj3,.obj4{left:62%}.obj6,.obj7{left:86%}.obj1,.obj2,.obj4,.obj7{top:72%}
-.intro{width:100%;transform:translateY(-4%)}.intro h1{font-size:clamp(30px,7.5vw,46px);margin:13px auto}.intro small{font-size:10px}.intro p{font-size:15px;max-width:46ch}
+.intro{width:100%;transform:translateY(-4%)}.intro h1{font-size:clamp(30px,7.5vw,46px);margin:13px auto}.intro em{font-size:.86em}.intro small{font-size:10px}.intro p{font-size:15px;max-width:46ch}
 .caption{width:96%;bottom:0;min-height:18%}.lens{width:126px}.page{font-size:14px}.lens:before{width:22%}
 }
 @media(max-width:380px){.landscape{height:650px}.intro p{font-size:14px}}

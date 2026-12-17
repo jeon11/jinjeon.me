@@ -3,10 +3,54 @@ import Shell from '../Shell.astro'
 import Explore from '../Explore.astro'
 import List from '../List.astro'
 import p from '../profile.json'
+const degrees = (p.education ?? '').split('\n').map(line => line.trim().replace(/^🎓\uFE0F?\s*/u, '')).filter(Boolean)
 ---
 <Shell title={p.role}>
 {p.heroImage?<section class="hero"><div><small>{p.role}</small><h1>{p.intro} <em>{p.emphasis}</em></h1><p>{p.bio}</p></div><img width="100%" src={p.heroImage} alt=""/></section>:<Explore/>}
 <List/>
-<section id="about"><img src="/uploads/jin.jpg" alt={p.name} loading="lazy"/><div><h2>About me</h2>{p.about.split(/\n\s*\n/).map(paragraph=><p>{paragraph}</p>)}<div class="annotation">One way I’d study trust is to ask someone to show me the last AI summary they edited. What did they check against the transcript? What did they leave alone?</div><small>Education</small><p style="white-space: pre-line">{p.education}</p></div></section>
+<section id="about"><img src="/uploads/jin.jpg" alt={p.name} loading="lazy"/><div><h2>About me</h2>{p.about.split(/\n\s*\n/).map(paragraph=><p>{paragraph}</p>)}<div class="annotation">One way I’d study trust is to ask someone to show me the last AI summary they edited. What did they check against the transcript? What did they leave alone?</div>
+    {degrees.length > 0 && <>
+      <small>Education</small>
+      <ul class="degrees">
+        {degrees.map(degree => (
+          <li>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 9 12 4 22 9 12 14Z M6 11v5q6 5 12 0v-5 M22 9v7"/>
+            </svg>
+            <span>{degree}</span>
+          </li>
+        ))}
+      </ul>
+    </>}
+  </div>
+</section>
 <List writing/>
 </Shell>
+
+<style>
+  #about p {
+    max-width: 740px;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 1em;
+    text-wrap: pretty;
+  }
+  .degrees {
+    max-width: 740px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    color: #575e63;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .degrees li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    text-wrap: pretty;
+  }
+  .degrees svg { margin-top: 3px; }
+</style>

@@ -164,4 +164,26 @@ figcaption,.disclosure,.viewer p{font-size:15px;color:#536364;line-height:1.55;m
 [data-theme] .zoom{background:color-mix(in srgb,var(--wash) 45%,white);border-color:var(--line)}
 [data-theme] .takeaway{padding-left:1em;border-left:3px solid var(--rule)}
 @media(max-width:720px){.route{display:none}}
+
+.study .facts{display:grid;grid-template-columns:1fr 1fr 1.35fr .65fr;gap:0;padding:26px 0}
+.study .facts>div{padding:0 clamp(18px,2.1vw,34px);min-width:0}
+.study .facts>div:first-child{padding-left:0}
+.study .facts>div:last-child{padding-right:0}
+.study .facts>div+div{border-left:1px solid var(--line)}
+.study .facts small{display:block;font-size:12px;color:var(--blue)}
+.study .facts strong{font-size:16px;line-height:1.55;margin-top:9px;text-wrap:pretty;overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .study .facts{grid-template-columns:1fr 1fr;padding:0}
+ .study .facts>div{padding:20px 22px}
+ .study .facts>div:nth-child(odd){border-left:none;padding-left:0}
+ .study .facts>div:nth-child(even){padding-right:0}
+ .study .facts>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ .study .facts{grid-template-columns:1fr}
+ .study .facts>div:nth-child(n){display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-left:none}
+ .study .facts>div+div{border-top:1px solid var(--line)}
+ .study .facts strong{font-size:15px;margin:0}
+ .study .facts small{font-size:11px}
+}
 </style>

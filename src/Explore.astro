@@ -134,8 +134,8 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 #main .down:is(:hover,:focus-visible){background:#ffffff94;outline:2px solid #286965}
 #main .landscape:has(.down:hover) .optic,#main .reviewing .down,#main .inspecting .down{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
- #main .down svg{animation:nudge 1.8s ease-in-out 3}
- @keyframes nudge{50%{transform:translateY(5px)}}
+ #main .down svg{animation:nudge 2.1s ease-in-out infinite}
+ @keyframes nudge{0%,75%,100%{transform:translateY(0)}38%{transform:translateY(7px)}}
 
 }
 #main .item .piece{animation:none}

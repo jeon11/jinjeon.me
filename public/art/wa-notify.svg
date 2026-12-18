@@ -30,6 +30,6 @@
 <g fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"><path d="M44 40q-8 8 0 16m16-16q8 8 0 16M39 35q-13 13 0 26m26-26q13 13 0 26"/></g><circle cx="52" cy="48" r="4" fill="white"/>
 <text x="90" y="57" font-size="24" fill="#536079" letter-spacing="1">EXPOSURE NOTIFICATIONS</text><text x="573" y="56" font-size="24" fill="#687286">now</text>
 <text x="30" y="117" font-size="37" fill="#141e34" font-weight="700">Possible COVID-19 Exposure</text>
-<text x="30" y="161" font-size="29" fill="#2f3a51">WA Notify</text><text x="30" y="199" font-size="27" fill="#2f3a51">Tap to see what to do next.</text></g>
-<g fill="none" stroke="#215390" stroke-linecap="round" stroke-width="6"><path d="M849 262l18-43m8 50 46-35m-22 50 44-8M794 217q-42 3-86 64l-3-34m3 34 33-7"/></g>
-</svg>
+<text x="30" y="161" font-size="29" fill="#2f3a51">WA Notify</text><text x="30" y="199" font-size="27" fill="#2f3a51">Tap to see what to do next.</text>
+<path d="M28 208Q160 203 345 207M236 209Q290 206 335 211" fill="none" stroke="#de542c" stroke-width="4" stroke-linecap="round"/>
+</g></svg>

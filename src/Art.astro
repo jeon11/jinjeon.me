@@ -1,6 +1,6 @@
 ---
 const {slug,cover:custom}=Astro.props
-const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? '/art/wrangler.svg' : custom || (slug==='sap' ? '/art/ariba.svg' : undefined)
+const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? '/art/wrangler.svg' : custom || (slug==='sap' ? '/art/ariba.svg' : slug==='wa-notify' ? '/art/wa-notify.svg' : undefined)
 const brand = slug === 'data-copilot' ? 'microsoft' : slug === 'sap' ? 'sap' : slug === 'alaska-airlines' ? 'alaska' : null
 const index=['sap','alaska-airlines','wa-notify','navigating-cancer','data-viz','conference'].indexOf(slug)
 const optimized={src:"/art/covers.webp"}

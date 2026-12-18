@@ -1,6 +1,13 @@
 ---
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+function versionedArt(name) {
+  const path = '/art/' + name + '.svg'
+  const revision = createHash('sha256').update(readFileSync('public' + path)).digest('hex').slice(0, 12)
+  return path + '?v=' + revision
+}
 const {slug,cover:custom}=Astro.props
-const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? '/art/wrangler.svg' : custom || (slug==='sap' ? '/art/ariba.svg' : slug==='wa-notify' ? '/art/wa-notify.svg' : undefined)
+const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? versionedArt('wrangler') : custom || (slug==='sap' ? versionedArt('ariba') : slug==='wa-notify' ? versionedArt('wa-notify') : undefined)
 const brand = slug === 'data-copilot' ? 'microsoft' : slug === 'sap' ? 'sap' : slug === 'alaska-airlines' ? 'alaska' : null
 const index=['sap','alaska-airlines','wa-notify','navigating-cancer','data-viz','conference'].indexOf(slug)
 const optimized={src:"/art/covers.webp"}

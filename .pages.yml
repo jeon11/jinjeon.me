@@ -87,6 +87,17 @@ content:
       type: string
   - name: company
     type: string
+  - name: theme
+    label: Project theme
+    type: select
+    default: Automatic
+    description: Automatic matches the company name. Choose Default for the neutral portfolio style.
+    options:
+      values: [Automatic, Default, Microsoft, SAP, Alaska Airlines, Hubble, Custom]
+  - name: accent
+    label: Custom accent color
+    type: string
+    description: 'For Custom only. Use a dark six-digit hex color such as #6251AC.'
   - name: title
     type: string
   - name: emphasis

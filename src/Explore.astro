@@ -16,7 +16,8 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 ---
 <div class="universe" style={'--sheet:url('+sheet.src+');--photo:url('+photo.src+')'}>
 <div class="landscape"><canvas class="ink" aria-hidden="true"></canvas>
-<div class="intro"><h1>{p.intro} <em>{p.emphasis}</em></h1><p>{p.bio}</p></div>
+<div class="intro"><h1>{p.intro} <em>{p.emphasis}</em></h1><p>{p.bio}</p>
+<a class="down" href="#projects" aria-label="Scroll to selected work"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 10l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 {objects.map(([name,title,copy,x,y,w,a],i)=><button class={'item obj'+i} aria-label={name+' — '+title} aria-describedby={'reading'+i} style={'--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--angle:'+a+'deg;--pos:'+(i%4*100/3)+'% '+(i>3?100:0)+'%;--delay:'+(-i*.73)+'s'}><span class="piece"></span></button>)}
 <div class="caption" aria-live="polite">
 {objects.map(([name,title,copy],i)=><div class="discovery" hidden id={'reading'+i}><span class="label">Field note &nbsp; 0{i+1} / 08</span><b>{title}</b> {copy}</div>)}</div>
@@ -127,7 +128,16 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 @media(hover:none){#main .item .piece{filter:blur(.8px);opacity:.9}}
 @media(prefers-reduced-motion:reduce){#main .landscape *{transition:none!important;animation:none!important}#main .item .piece{translate:none;scale:1}}
 #main .landscape{background:radial-gradient(ellipse at 0 45%,#f9dbc1,transparent 54%),radial-gradient(ellipse at 98% 47%,#c4e2f5,transparent 54%),radial-gradient(ellipse at 52% 100%,#bfeade,transparent 62%),#fffaf1}
-#main .intro{z-index:2;pointer-events:none}
+#main .intro{position:relative;z-index:2;pointer-events:none}
+#main .intro .down{position:absolute;top:calc(100% + clamp(12px,3vh,32px));left:50%;translate:-50% 0;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#195856;pointer-events:auto;cursor:pointer!important}
+#main .down svg{pointer-events:none}
+#main .down:is(:hover,:focus-visible){background:#ffffff94;outline:2px solid #286965}
+#main .landscape:has(.down:hover) .optic,#main .reviewing .down,#main .inspecting .down{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #main .down svg{animation:nudge 1.8s ease-in-out 3}
+ @keyframes nudge{50%{transform:translateY(5px)}}
+ :global(html:has(.landscape)){scroll-behavior:smooth}
+}
 #main .item .piece{animation:none}
 #main .mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #main .ink{z-index:7}
@@ -203,6 +213,7 @@ mc.putImageData(img,0,0)
 glass.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><filter id="bend" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="'+map.toDataURL()+'" result="warp" width="46" height="46"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><div class="aperture"><div class="sample"></div></div>'
 root.append(glass)
 const scene=glass.querySelector('.sample'),original=root.querySelector('.intro'),copy=original.cloneNode(true)
+copy.querySelector('.down')?.remove()
 scene.append(copy)
 const pieces=buttons.map(b=>{
  const el=b.querySelector('.piece').cloneNode(false)
@@ -370,7 +381,7 @@ function accumulate(t){
  cells.set(id,cell)
 }
 function collect(e){
- if(review||e.target.closest('.observations'))return
+ if(review||e.target.closest('.observations,.down'))return
  const box=root.getBoundingClientRect(),t=performance.now()
  const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height
  if(x<0||x>=1||y<0||y>=1)return

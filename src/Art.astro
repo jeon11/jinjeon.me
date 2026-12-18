@@ -7,7 +7,7 @@ function versionedArt(name) {
   return path + '?v=' + revision
 }
 const {slug,cover:custom}=Astro.props
-const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? versionedArt('wrangler') : custom || (slug==='sap' ? versionedArt('ariba') : slug==='wa-notify' ? versionedArt('wa-notify') : undefined)
+const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? versionedArt('wrangler') : custom || (slug==='sap' ? versionedArt('ariba') : slug==='wa-notify' ? versionedArt('wa-notify') : slug==='navigating-cancer' ? versionedArt('patient-journal') : undefined)
 const brand = slug === 'data-copilot' ? 'microsoft' : slug === 'sap' ? 'sap' : slug === 'alaska-airlines' ? 'alaska' : null
 const index=['sap','alaska-airlines','wa-notify','navigating-cancer','data-viz','conference'].indexOf(slug)
 const optimized={src:"/art/covers.webp"}
@@ -35,3 +35,4 @@ const optimized={src:"/art/covers.webp"}
 [data-brand=sap] .wordmark{width:14%}
 [data-brand=alaska] .wordmark{width:22%}
 </style>
+

@@ -1,10 +1,12 @@
 ---
 const {slug,cover}=Astro.props
+const brand = slug === 'data-copilot' ? 'microsoft' : slug === 'sap' ? 'sap' : slug === 'alaska-airlines' ? 'alaska' : null
 const index=['sap','alaska-airlines','wa-notify','navigating-cancer','data-viz','conference'].indexOf(slug)
 const optimized={src:"/art/covers.webp"}
 ---
-<div class="cover" aria-hidden="true">
+<div class="cover" data-brand={brand} aria-hidden="true">
 {cover?<img src={cover} alt=""/>:index<0?<div class="gradient"></div>:<div class="panel" style={{backgroundImage:'url('+optimized.src+')',backgroundPosition:(index%2?'99.5%':'0.5%')+' '+[0.4,50,99.6][Math.floor(index/2)]+'%'}}/>}
+{brand && <img class="wordmark" src={'/brands/'+brand+'.svg'} alt=""/>}
 </div>
 <style>
 .cover{overflow:hidden;aspect-ratio:1.84;border-radius:16px;display:grid;align-content:center}
@@ -13,4 +15,16 @@ const optimized={src:"/art/covers.webp"}
 .gradient{aspect-ratio:1.5;background:linear-gradient(130deg,#9fe7dd,#c5ceff)}
 .cover img{aspect-ratio:1.84;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){:global(.card:hover) .cover>*{transform:scale(1.035)}}
+
+.cover[data-brand]{position:relative;isolation:isolate;display:block}
+[data-brand] > :first-child{position:absolute;right:0;top:50%;translate:0 -50%;width:85%;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+[data-brand=microsoft]{background:linear-gradient(135deg,#f1f5ff,#c7d9fc 55%,#c4c1ff)}
+[data-brand=sap]{background:linear-gradient(118deg,#f3fbff 24%,#d2eeff 24% 37%,#9bdeff 37%)}
+[data-brand=alaska]{background:linear-gradient(140deg,#ecffff,#afe8ec 50%,#048291)}
+[data-brand=microsoft] > :first-child{width:88%;mask-image:radial-gradient(ellipse 69% 69% at 59% 55%,black 51%,transparent 98%);top:55%}
+[data-brand=sap] .panel{width:83%}
+[data-brand=alaska] .panel{width:100%;mask-image:linear-gradient(112deg,transparent 12%,black 52%)}
+.cover .wordmark{position:absolute;left:6%;top:11%;width:25%;height:auto;aspect-ratio:auto;transform:none;object-fit:contain}
+[data-brand=sap] .wordmark{width:14%}
+[data-brand=alaska] .wordmark{width:22%}
 </style>

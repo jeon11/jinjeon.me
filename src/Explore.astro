@@ -50,6 +50,11 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
    <p class="insight"></p>
   </div>
  </div>
+ <dl class="field-reading" aria-live="polite" aria-atomic="true" hidden>
+  <div><dt>Observation</dt><dd></dd></div>
+  <div><dt>Hypothesis</dt><dd></dd></div>
+  <div><dt>What I’d ask</dt><dd></dd></div>
+ </dl>
  <div class="obs-foot"><button type="button" class="reset">Reset data</button></div>
 </div>
 </div>
@@ -181,10 +186,24 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 .obs-list li{font-size:13px;padding:3px 0;border-top:1px solid #e1ece7;font-variant-numeric:tabular-nums}
 .obs-list li span:last-child{color:#626d70}
 .obs-list p{margin:10px 0 0;color:#825037;font-size:14px}
+#main .observations{max-height:min(94%,92svh);overflow:auto;overscroll-behavior:contain}
+.field-reading{margin:18px 0 0;padding:15px 18px;background:#eff6f2;border-radius:15px}
+.field-reading div{display:grid;grid-template-columns:114px 1fr;gap:12px;align-items:baseline}
+.field-reading div+div{margin-top:8px}
+.field-reading dt{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#28625a}
+.field-reading dd{margin:0;font-size:15px;line-height:1.4;color:#273e3b}
+.field-reading div:last-child dd{font:500 20px/1.22 var(--serif);color:#164944}
+@media(max-width:760px){
+ .field-reading{margin-top:12px;padding:13px}
+ .field-reading div{display:block}
+ .field-reading dt{font-size:10px;margin-bottom:3px}
+ .field-reading dd{font-size:14px}
+ .field-reading div:last-child dd{font-size:18px}
+}
 .obs-foot{justify-content:flex-end;border-top:1px solid #dce7e4;margin-top:18px;padding-top:12px}
 .session-switch{display:block;margin:18px auto 0}
 @media(max-width:930px){#main .observations{width:min(80%,600px);padding:16px 20px}.obs-grid{gap:12px}}
-@media(max-width:760px){#main .observations{width:min(92%,410px);max-height:82%;overflow:auto;padding:14px 17px}.obs-grid{grid-template-columns:1fr}.route{max-height:195px;object-fit:contain}.obs-list ol{max-height:90px}.obs-foot{font-size:11px;margin-top:12px}#main .observations h2{margin:2px 0 10px}.obs-list p{font-size:13px}.obs-key{margin-top:4px}}
+@media(max-width:760px){#main .observations{width:min(92%,410px);max-height:min(96%,92svh);overflow:auto;padding:14px 17px}.obs-grid{grid-template-columns:1fr}.route{max-height:145px;object-fit:contain}.obs-list ol{max-height:90px}.obs-foot{font-size:11px;margin-top:12px}#main .observations h2{margin:2px 0 10px}.obs-list p{font-size:13px}.obs-key{margin-top:4px}}
 #main .landscape:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(transparent 32%,white);opacity:var(--clear,0)}
 .session-switch{margin-left:0}
 #main .obs-list ol:empty{margin:0}
@@ -408,6 +427,47 @@ function measure(i){
  opened=i>=0?t:0
 
 }
+// Keep the interpretation separate from the observation. Use only this page's open notes.
+const topics={
+ Coffee:['Maybe the pause in an interview felt familiar.', 'What usually happens when you let a silence linger?'],
+ Yarn:['Maybe the handoff reminded you of a process you know.', 'Where does work tend to get tangled for you?'],
+ Scatterplot:['Maybe the outlier caught your eye.', 'Which point would you investigate first?'],
+ Heart:['Maybe you pictured someone making a difficult trade-off.', 'Whose perspective came to mind?'],
+ AI:['Maybe you’ve had to double-check an AI draft yourself.', 'What did you check the last time you used AI?'],
+ 'Sticky notes':['Maybe you recognized the challenge of an unexpected answer.', 'What would you do with the note that didn’t fit?'],
+ Camera:['Maybe you were curious about what the dashboard missed.', 'What would you want to see for yourself?'],
+ Notebook:['Maybe you were thinking about how to start a conversation.', 'How would you get someone to tell you a story?']
+}
+function readSession(ids){
+ if(!ids.length)return null
+ const total=ids.reduce((sum,i)=>sum+times[i],0)
+ const byTime=ids.slice().sort((a,b)=>times[b]-times[a])
+ const top=byTime[0]
+ const repeat=byTime.slice().sort((a,b)=>visits[b]-visits[a])[0]
+ const label=i=>'“'+names[i]+'”'
+ const share=Math.round(100*times[top]/(total||1))
+ if(visits[repeat]>1 && times[repeat]>=1500){
+  const count=visits[repeat]
+  return ['You opened '+label(repeat)+' '+(count===2?'twice':count+' times')+'.',
+   topics[names[repeat]]?.[0]||'Maybe there was a detail worth a second look.',
+   'What brought you back to '+label(repeat)+'?']
+ }
+ if(ids.length>=2 && times[top]>=2500 && share>=40 && times[top]-times[byTime[1]]>=1000){
+  const [idea,question]=topics[names[top]]||['Maybe something here caught your eye.','What stood out to you?']
+  return [label(top)+' accounted for '+(share>=100?'over 99%':share+'%')+' of the time your notes were open.',idea,question]
+ }
+ if(ids.length===buttons.length){
+  return ['You opened all '+ids.length+' notes, starting with '+label(ids[0])+'.','Maybe you wanted the whole picture before picking a favorite.','Which note would you tell someone about?']
+ }
+ if(ids.length===1){
+  return ['Your first note was '+label(top)+'.',times[top]>=1800 && topics[names[top]] ? topics[names[top]][0] : 'Maybe the illustration made you curious about the story behind it.','What did you expect to find when you opened it?']
+ }
+ if(ids.length>=3 && total/ids.length<1500){
+  return ['You opened '+ids.length+' notes for less than 1.5 seconds each, on average.','Maybe you were scanning for a familiar topic.','What would make you pause for a closer look?']
+ }
+ return ['You opened '+label(ids[0])+' first. The latest addition was '+label(ids[ids.length-1])+'.',
+  'Maybe the first note shaped what you looked for next.','How did you choose where to go next?']
+}
 function render(){
  const W=route.width,H=route.height
  pen.clearRect(0,0,W,H)
@@ -450,18 +510,19 @@ function render(){
   name.textContent=(n+1)+'. '+names[id];time.textContent=(visits[id]>1?visits[id]+' visits · ':'')+seconds(times[id])
   row.append(name,time);list.append(row)
  }
- const ranked=ids.slice().sort((a,b)=>times[b]-times[a])
- const top=ranked[0]
+ const reading=readSession(ids)
  const insight=panel.querySelector('.insight')
- insight.textContent=ids.length?
- (ids.length>1&&times[top]-times[ranked[1]]>100?names[top]+' stayed open longest.':''):
- 'Close this view and pause over an object or tap it to open its field note.'
- insight.hidden=!insight.textContent
+ insight.textContent=reading?'':'Close this view and pause over an object or tap it to open its field note.'
+ insight.hidden=!!reading
+ const field=panel.querySelector('.field-reading')
+ field.hidden=!reading
+ field.querySelectorAll('dd').forEach((el,i)=>{el.textContent=reading?.[i]||''})
 }
 function syncMode(){
  review=toggle.getAttribute('aria-pressed')==='true'
  stopSample();leave();closeView()
  panel.hidden=!review
+ if(review)panel.scrollTop=0
  root.classList.toggle('reviewing',review)
  buttons.forEach(b=>b.inert=review)
  if(review)render()

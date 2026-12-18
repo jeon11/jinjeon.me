@@ -1,5 +1,6 @@
 ---
-const {slug,cover}=Astro.props
+const {slug,cover:custom}=Astro.props
+const cover = slug==='data-copilot' && (!custom || custom==='/uploads/copilot/cover.svg') ? '/art/wrangler.svg' : custom || (slug==='sap' ? '/art/ariba.svg' : undefined)
 const brand = slug === 'data-copilot' ? 'microsoft' : slug === 'sap' ? 'sap' : slug === 'alaska-airlines' ? 'alaska' : null
 const index=['sap','alaska-airlines','wa-notify','navigating-cancer','data-viz','conference'].indexOf(slug)
 const optimized={src:"/art/covers.webp"}
@@ -21,8 +22,7 @@ const optimized={src:"/art/covers.webp"}
 [data-brand=microsoft]{background:linear-gradient(135deg,#f1f5ff,#c7d9fc 55%,#c4c1ff)}
 [data-brand=sap]{background:linear-gradient(118deg,#f3fbff 24%,#d2eeff 24% 37%,#9bdeff 37%)}
 [data-brand=alaska]{background:linear-gradient(140deg,#ecffff,#afe8ec 50%,#048291)}
-[data-brand=microsoft] > :first-child{width:88%;mask-image:radial-gradient(ellipse 69% 69% at 59% 55%,black 51%,transparent 98%);top:55%}
-[data-brand=sap] .panel{width:83%}
+[data-brand=microsoft] > :first-child,[data-brand=sap] > :first-child{width:100%;mask-image:none}
 [data-brand=alaska] .panel{width:100%;mask-image:linear-gradient(112deg,transparent 12%,black 52%)}
 .cover .wordmark{position:absolute;left:6%;top:11%;width:25%;height:auto;aspect-ratio:auto;transform:none;object-fit:contain}
 [data-brand=sap] .wordmark{width:14%}

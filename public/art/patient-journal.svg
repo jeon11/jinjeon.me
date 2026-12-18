@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="600" viewBox="0 0 1104 600" font-family="Arial, Helvetica, sans-serif" fill="#193d3d">
+<title>Navigating Cancer — treatment snapshot, mood check-in and voice journal concepts</title>
+<defs>
+<linearGradient id="bg" x2="1" y2=".8"><stop stop-color="#f9e6cc"/><stop offset=".5" stop-color="#e1efdb"/><stop offset="1" stop-color="#a0d8cc"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#455251"/><stop offset=".35" stop-color="#b1bfbb"/><stop offset=".7" stop-color="#4c5457"/><stop offset="1" stop-color="#a2ada8"/></linearGradient>
+<filter id="lift" x="-50%" y="-40%" width="200%" height="200%"><feDropShadow dx="5" dy="18" stdDeviation="18" flood-color="#173934" flood-opacity=".24"/></filter>
+<g id="phone"><rect width="388" height="770" rx="65" fill="#14191c" stroke="url(#metal)" stroke-width="6"/><rect x="15" y="15" width="358" height="738" rx="52" fill="#fffefb"/>
+<rect x="98" y="9" width="192" height="35" rx="18" fill="#14191c"/>
+<text x="45" y="46" font-size="17" font-weight="700">9:41</text><rect x="320" y="34" width="23" height="11" rx="3"/>
+<path d="M296 45v-4m5 4v-7m5 7V34m5 11V31" stroke="#193d3d" stroke-width="3"/></g>
+</defs>
+<rect width="1104" height="600" fill="url(#bg)"/>
+<path d="M-40 390Q250 630 471 303T1160 165" stroke="white" opacity=".5" fill="none" stroke-width="2"/>
+<g transform="translate(104 68) rotate(-8 194 340)" filter="url(#lift)">
+<use href="#phone"/>
+<text x="194" y="103" text-anchor="middle" font-size="32" font-weight="700">Welcome back</text>
+<text x="194" y="138" text-anchor="middle" font-size="20" fill="#586f71">Treatment snapshot</text>
+<g transform="translate(194 296)">
+<circle r="115" fill="none" stroke="#eaf1e9" stroke-width="26"/>
+<circle r="115" fill="none" stroke="#81c4aa" stroke-dasharray="343 380" stroke-width="26" transform="rotate(-84)"/>
+<circle r="115" fill="none" stroke="#ffba8b" stroke-dasharray="175 550" stroke-width="26" transform="rotate(96)"/>
+<circle r="115" fill="none" stroke="#fff" stroke-width="28" stroke-dasharray="3 22.806"/>
+<circle cx="12" cy="-114" r="21" fill="#cf4b49" stroke="#fff" stroke-width="4"/>
+<path d="M12-124v20m-10-10h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<text text-anchor="middle" font-size="24" y="-6">Today</text><text text-anchor="middle" font-size="35" font-weight="700" y="32">Day 4</text>
+</g>
+<text x="46" y="480" font-size="24" font-weight="700">Symptoms</text>
+<path d="M45 505H330" stroke="#e1ebe5" stroke-width="2"/>
+<text x="48" y="548" font-size="20">Numbness</text>
+</g>
+<g transform="translate(566 40) rotate(6 194 330)" filter="url(#lift)">
+<use href="#phone"/>
+<text x="44" y="95" font-size="21" fill="#24866b">‹  Journal</text>
+<text x="44" y="145" font-size="37" font-weight="700">Monday</text>
+<text x="44" y="175" font-size="20" fill="#637a76">August 12</text>
+<rect x="33" y="203" width="322" height="278" rx="23" fill="#e1f4dd"/>
+<text x="57" y="247" font-size="25" font-weight="700">How are you feeling?</text>
+<g transform="translate(58 296)"><text font-size="21">Energy</text><path d="M0 30H265" stroke="#bddcc1" stroke-width="9" stroke-linecap="round"/><path d="M0 30H98" stroke="#318667" stroke-width="9" stroke-linecap="round"/><circle cx="98" cy="30" r="14" fill="#fff" stroke="#318667" stroke-width="3"/></g><g transform="translate(58 382)"><text font-size="21">Mood</text><path d="M0 30H265" stroke="#bddcc1" stroke-width="9" stroke-linecap="round"/><path d="M0 30H178" stroke="#318667" stroke-width="9" stroke-linecap="round"/><circle cx="178" cy="30" r="14" fill="#fff" stroke="#318667" stroke-width="3"/></g>
+</g>
+<g transform="translate(292 442) rotate(-3 260 60)" filter="url(#lift)">
+<rect width="540" height="118" rx="29" fill="#fff" stroke="#dae9e4"/>
+<circle cx="61" cy="59" r="39" fill="#126955"/>
+<g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"><rect x="53" y="37" width="16" height="29" rx="8"/><path d="M45 59a16 16 0 0 0 32 0M61 76v6"/></g>
+<text x="124" y="69" font-size="30" font-weight="700">Voice memo</text>
+<rect x="332" y="54" width="5" height="10" rx="2.5" fill="#398573"/><rect x="342" y="48" width="5" height="22" rx="2.5" fill="#398573"/><rect x="352" y="43" width="5" height="32" rx="2.5" fill="#398573"/><rect x="362" y="52" width="5" height="14" rx="2.5" fill="#398573"/><rect x="372" y="45.5" width="5" height="27" rx="2.5" fill="#398573"/><rect x="382" y="33" width="5" height="52" rx="2.5" fill="#398573"/><rect x="392" y="40.5" width="5" height="37" rx="2.5" fill="#398573"/><rect x="402" y="49.5" width="5" height="19" rx="2.5" fill="#398573"/><rect x="412" y="44" width="5" height="30" rx="2.5" fill="#398573"/><rect x="422" y="26" width="5" height="66" rx="2.5" fill="#398573"/><rect x="432" y="37.5" width="5" height="43" rx="2.5" fill="#398573"/><rect x="442" y="51" width="5" height="16" rx="2.5" fill="#398573"/><rect x="452" y="47.5" width="5" height="23" rx="2.5" fill="#398573"/><rect x="462" y="38.5" width="5" height="41" rx="2.5" fill="#398573"/><rect x="472" y="43.5" width="5" height="31" rx="2.5" fill="#398573"/><rect x="482" y="48" width="5" height="22" rx="2.5" fill="#398573"/><rect x="492" y="52.5" width="5" height="13" rx="2.5" fill="#398573"/><rect x="502" y="55.5" width="5" height="7" rx="2.5" fill="#398573"/>
+</g>
+<path d="M325 480C252 439 166 458 139 496S179 547 201 514 179 468 164 495Q164 528 278 511M249 495l32 15-26 24" fill="none" stroke="#df6339" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

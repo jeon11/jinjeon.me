@@ -452,9 +452,11 @@ function render(){
  }
  const ranked=ids.slice().sort((a,b)=>times[b]-times[a])
  const top=ranked[0]
- panel.querySelector('.insight').textContent=ids.length?
- (ids.length>1&&times[top]-times[ranked[1]]>100?names[top]+' stayed open longest. ':'')+'Time shows how long each note was open.':
+ const insight=panel.querySelector('.insight')
+ insight.textContent=ids.length?
+ (ids.length>1&&times[top]-times[ranked[1]]>100?names[top]+' stayed open longest.':''):
  'Close this view and pause over an object or tap it to open its field note.'
+ insight.hidden=!insight.textContent
 }
 function syncMode(){
  review=toggle.getAttribute('aria-pressed')==='true'

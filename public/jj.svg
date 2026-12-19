@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#064b4b">
-  <title>Jin Jeon</title>
-  <circle cx="17" cy="5" r="4"/>
-  <circle cx="30" cy="5" r="4"/>
-  <path d="M13.5 12h7v5A11.5 11.5 0 0 1 9 28.5H5v-7h4a4.5 4.5 0 0 0 4.5-4.5Z"/>
-  <path d="M26.5 12h7v5A22 22 0 0 1 11.5 39H5v-7h6.5a15 15 0 0 0 15-15Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64"><title>Jin Jeon</title><path fill="#17566B" fill-rule="evenodd" d="M5 20Q5 7 19 7H45Q59 7 59 21V38Q59 51 45 51H26L12 60V50Q5 48 5 39ZM20.8 17a4.2 4.2 0 1 1 8.4 0a4.2 4.2 0 1 1 -8.4 0ZM38.8 17a4.2 4.2 0 1 1 8.4 0a4.2 4.2 0 1 1 -8.4 0ZM21 24H29V32Q29 44 17 44H15V37H17Q21 37 21 32Z M39 24H47V32Q47 44 35 44H33V37H35Q39 37 39 32Z"/></svg>

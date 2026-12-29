@@ -121,8 +121,11 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 </style>
 <style is:global>
 #main .landscape{height:max(620px,calc(100svh - var(--head,96px)));overflow:hidden;background:radial-gradient(ellipse at 0% 50%,#faeadeab,transparent 52%),radial-gradient(ellipse at 97% 53%,#d8eaf7ab,transparent 52%),radial-gradient(ellipse at 52% 100%,#def4ed99,transparent 60%),#fffefa}
-#main .item{width:min(var(--w),176px);--near:0}
-#main .item .piece{filter:blur(calc(2.7px * (1 - var(--near))));opacity:calc(.83 + .17 * var(--near));scale:calc(1 + var(--near) * .11);translate:none;transition:filter .17s,opacity .17s,scale .32s,translate .28s}
+#main .item{width:min(var(--w),176px);--near:0;z-index:2}
+#main .landscape{--soft:6px}
+#main .beam{position:absolute;left:0;top:0;pointer-events:none;z-index:1;width:284px;height:284px;border-radius:50%;background:radial-gradient(circle,#fffbeeeb 0%,#fffad99e 37%,#fff6db50 55%,transparent 71%);opacity:0;transition:opacity .35s}
+#main .tracking .beam{opacity:1}
+#main .item .piece{filter:blur(calc(var(--soft) * (1 - var(--near)))) saturate(calc(.63 + .37 * var(--near)));opacity:calc(.68 + .32 * var(--near));scale:calc(1 + var(--near) * .11);translate:none;transition:filter .2s,opacity .25s,scale .32s,translate .28s}
 #main .item:before{content:'';position:absolute;inset:-5%;border-radius:50%;opacity:var(--near);translate:none;scale:calc(.78 + .22 * var(--near));box-shadow:0 14px 36px #22465417,inset 1px 2px 3px white,inset -1px -2px 5px #83a6b343;background:linear-gradient(145deg,#ffffffe6,#ffffff22 62%,#ffffff9c);transition:opacity .25s,translate .28s,scale .3s}
 #main .item[aria-pressed=true]{opacity:0}
 #main .lens{transition:none;box-shadow:0 15px 40px #18394226,0 1px 3px #41687744}
@@ -130,7 +133,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 #main .inside{border:2px solid white;background:radial-gradient(#fff,#edf6f7)}
 #main .inside:after{box-shadow:inset 0 -3px 8px #44677038,inset 1px 2px 4px white}
 @media(max-width:760px){#main .item{width:min(21%,108px)}#main .item:is(.obj1,.obj2,.obj4,.obj7){top:87%}#main .landscape{padding:0 6%}#main .intro{transform:none}#main .landscape.inspecting .caption{top:50%;width:90%}}
-@media(hover:none){#main .item .piece{filter:blur(.8px);opacity:.9}}
+@media(hover:none),(prefers-reduced-motion:reduce){#main .item .piece{filter:blur(calc(var(--soft) * .18));opacity:.94}#main .beam{display:none}}
 @media(prefers-reduced-motion:reduce){#main .landscape *{transition:none!important;animation:none!important}#main .item .piece{translate:none;scale:1}}
 #main .landscape{background:radial-gradient(ellipse at 0 45%,#f9dbc1,transparent 54%),radial-gradient(ellipse at 98% 47%,#c4e2f5,transparent 54%),radial-gradient(ellipse at 52% 100%,#bfeade,transparent 62%),#fffaf1}
 #main .intro{position:relative;z-index:2;pointer-events:none}
@@ -150,7 +153,7 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 #main .lens{transform:translate(-50%,-50%);animation:openGlass .28s ease-out;transform-origin:center}
 @keyframes openGlass{from{opacity:0;transform:translate(-50%,-50%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(hover:none){#main .mist{opacity:.48}}
-#main .item.found .piece{filter:blur(calc(.65px * (1 - var(--near))));opacity:1}
+#main .item.found .piece{filter:blur(calc(var(--soft) * .25 * (1 - var(--near)))) saturate(.94);opacity:.97}
 #main .optic{position:absolute;left:0;top:0;z-index:8;width:46px;height:46px;border-radius:50%;pointer-events:none;box-shadow:0 3px 8px #113f452b,0 0 0 1px #13484999,0 0 0 2px #ffffffce;will-change:transform}
 #main .optic:after{content:'';position:absolute;inset:0;box-shadow:inset 1px 2px 2px #fff,inset -1px -2px 3px #33696655;border-radius:50%;background:linear-gradient(145deg,#fff8,transparent 33%,transparent 77%,#fff6)}
 #main .optic:before{content:'';position:absolute;top:39px;left:39px;width:15px;height:4px;transform:rotate(45deg);transform-origin:0 50%;background:#154b4a;border-radius:3px;box-shadow:0 0 0 1px #fffd}
@@ -160,7 +163,8 @@ const xy=[[21,66],[30,55],[36,69],[40,43],[49,55],[53,36],[59,48],[66,30],[73,42
 #main .sample .piece{position:absolute;transform:translate(-50%,-50%) rotate(var(--angle)) scale(1.11)}
 #main .inspecting .optic .aperture{visibility:hidden}
 #main .inspecting .optic{backdrop-filter:contrast(1.04) saturate(1.06)}
-@media(hover:none){#main .item.found .piece{filter:none}}
+@media(hover:none),(prefers-reduced-motion:reduce){#main .item.found .piece{filter:none}}
+#main .item:is(:focus-visible,[aria-pressed=true]) .piece,#main .reviewing .item .piece{filter:none;opacity:1}
 
 #main .landscape {width:var(--screen,100%);left:50%;transform:translateX(-50%)}
 #main .ink{mix-blend-mode:normal}
@@ -224,7 +228,9 @@ root.querySelector('.down')?.addEventListener('click',event=>{
 })
 const mist=document.createElement('canvas'),fog=mist.getContext('2d')
 mist.className='mist'
-root.append(mist)
+const beam=document.createElement('div')
+beam.className='beam'
+root.append(mist,beam)
 let current=-1,timer,rects=[],aim=null,pos=null,anchor=null,start=0,frame=0,prev=0,trail=[],last=null
 const found=new Set()
 const glass=document.createElement('div')
@@ -332,7 +338,7 @@ function draw(t){
  const w=root.clientWidth,h=root.clientHeight
  ctx.clearRect(0,0,w,h)
  fog.globalCompositeOperation='source-over';fog.globalAlpha=1;fog.clearRect(0,0,w+3,h+3)
- fog.fillStyle='rgba(255,255,255,.42)';fog.fillRect(0,0,w+3,h+3)
+ fog.fillStyle='rgba(30,58,68,.12)';fog.fillRect(0,0,w+3,h+3)
  fog.globalCompositeOperation='destination-out'
  for(const i of found){
  const [x,y,w]=rects[i]
@@ -362,6 +368,7 @@ function draw(t){
  if(p.k>.15)heat(p,p.k,.24*(1-a)**2)
  }
  if(aim){
+ beam.style.transform='translate3d('+(pos.x-142)+'px,'+(pos.y-142)+'px,0)'
  hole(pos,1)
  }
  refract();bloom(t)
